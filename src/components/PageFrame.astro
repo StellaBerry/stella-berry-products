@@ -1,7 +1,8 @@
 ---
-// Starlight 既定のフッターに「購入はこちら」固定ボタンを足す(全ページ・全言語共通)。
+// Starlight 既定の PageFrame の外側に「購入はこちら」固定ボタンを足す(全ページ・全言語共通)。
+// Footer 内に置くと .main-pane の isolation: isolate に閉じ込められ、広い画面で右側の目次パネルの下に隠れる。
 // 英語のみ Gumroad、日本語・韓国語・中国語(簡体/繁体)は BOOTH。
-import Default from '@astrojs/starlight/components/Footer.astro';
+import Default from '@astrojs/starlight/components/PageFrame.astro';
 
 const { lang } = Astro.locals.starlightRoute;
 const labels = {
@@ -15,7 +16,11 @@ const label = labels[lang] ?? labels.en;
 const href = lang === 'en' ? 'https://stellaberryvt.gumroad.com/l/ucvbf' : 'https://vcandyhouse.booth.pm/items/8591002';
 ---
 
-<Default />
+<Default>
+  <slot name="header" slot="header" />
+  <slot name="sidebar" slot="sidebar" />
+  <slot />
+</Default>
 <a class="sb-buy-fab" href={href} target="_blank" rel="noopener" aria-label={label.long}>
   <span class="sb-buy-fab__icon" aria-hidden="true">
     <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
