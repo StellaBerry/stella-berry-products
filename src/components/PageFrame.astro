@@ -1,0 +1,33 @@
+---
+// Starlight 既定の PageFrame の外側に「購入はこちら」固定ボタンを足す(全ページ・全言語共通)。
+// Footer 内に置くと .main-pane の isolation: isolate に閉じ込められ、広い画面で右側の目次パネルの下に隠れる。
+// 英語のみ Gumroad、日本語・韓国語・中国語(簡体/繁体)は BOOTH。
+import Default from '@astrojs/starlight/components/PageFrame.astro';
+
+const { lang } = Astro.locals.starlightRoute;
+const labels = {
+  ja: { long: '購入はこちら', short: '購入' },
+  en: { long: 'Buy now', short: 'Buy' },
+  ko: { long: '구매하기', short: '구매' },
+  'zh-CN': { long: '购买', short: '购买' },
+  'zh-TW': { long: '購買', short: '購買' },
+};
+const label = labels[lang] ?? labels.en;
+const href = lang === 'en' ? 'https://stellaberryvt.gumroad.com/l/ucvbf' : 'https://vcandyhouse.booth.pm/items/8591002';
+---
+
+<Default>
+  <slot name="header" slot="header" />
+  <slot name="sidebar" slot="sidebar" />
+  <slot />
+</Default>
+<a class="sb-buy-fab" href={href} target="_blank" rel="noopener" aria-label={label.long}>
+  <span class="sb-buy-fab__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304z" />
+      <path d="M9 11v-5a3 3 0 0 1 6 0v5" />
+    </svg>
+  </span>
+  <span class="sb-buy-fab__label sb-buy-fab__label--long">{label.long}</span>
+  <span class="sb-buy-fab__label sb-buy-fab__label--short">{label.short}</span>
+</a>

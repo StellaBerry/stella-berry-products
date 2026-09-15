@@ -160,3 +160,78 @@ img.rg-lockup {
 .rg-figure .f-net { stroke: var(--fig-accent); stroke-width: 2.5; stroke-dasharray: 6 5; fill: none; }
 .rg-figure .f-acc { fill: var(--fig-accent); font-size: 11px; font-weight: 600; }
 .rg-figure .f-accStroke { stroke: var(--fig-accent); fill: none; }
+
+/* ---------- 全ページ右下の「購入はこちら」ボタン ----------
+   円(バッグ)+右にカプセル。カプセルの左端は円の中心線、下端は円の下端に揃える。
+   z-index はモバイルメニュー(5)・目次(4)より下に置き、メニュー展開時は隠れる。 */
+.sb-buy-fab {
+  --fab-circle: 56px;
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  color: var(--sl-color-black);
+  text-decoration: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
+}
+.sb-buy-fab__icon {
+  position: relative;
+  z-index: 1;
+  width: var(--fab-circle);
+  height: var(--fab-circle);
+  border-radius: 50%;
+  background: var(--sl-color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sb-buy-fab__label {
+  margin-left: calc(var(--fab-circle) / -2);
+  padding: 9px 16px 9px 34px;
+  border-radius: 0 999px 999px 0;
+  background: var(--sl-color-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.sb-buy-fab__label--short {
+  display: none;
+}
+.sb-buy-fab:hover .sb-buy-fab__icon,
+.sb-buy-fab:hover .sb-buy-fab__label {
+  background: var(--sl-color-accent-high);
+}
+.sb-buy-fab:focus-visible {
+  outline: 2px solid var(--sl-color-accent-high);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+@media (max-width: 600px) {
+  .sb-buy-fab {
+    --fab-circle: 48px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  .sb-buy-fab__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .sb-buy-fab__label {
+    padding: 8px 12px 8px 30px;
+    font-size: 0.8rem;
+  }
+  .sb-buy-fab__label--long {
+    display: none;
+  }
+  .sb-buy-fab__label--short {
+    display: inline;
+  }
+}
+@media print {
+  .sb-buy-fab {
+    display: none;
+  }
+}
