@@ -26,6 +26,8 @@ export default defineConfig({
       logo: { src: './src/assets/logo.svg', alt: 'Role Garden WebUI', replacesTitle: false },
       favicon: '/favicon.svg',
       customCss: ['./src/styles/brand.css'],
+      // 全ページ右下の「購入はこちら」ボタン(フッター差し替えで注入)。
+      components: { Footer: './src/components/Footer.astro' },
       // 既定テーマを「ライト（陽だまりの庭）」に固定（ダークは右上トグルで選択可）。
       // 保存済みの選択が無い初回だけ light を種まきする。
       head: [

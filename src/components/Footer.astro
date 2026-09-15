@@ -1,0 +1,28 @@
+---
+// Starlight 既定のフッターに「購入はこちら」固定ボタンを足す(全ページ・全言語共通)。
+// 日本語は BOOTH、他言語は Gumroad(利用規約の販売ページ記載と同じ振り分け)。
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const { lang } = Astro.locals.starlightRoute;
+const labels = {
+  ja: { long: '購入はこちら', short: '購入' },
+  en: { long: 'Buy now', short: 'Buy' },
+  ko: { long: '구매하기', short: '구매' },
+  'zh-CN': { long: '购买', short: '购买' },
+  'zh-TW': { long: '購買', short: '購買' },
+};
+const label = labels[lang] ?? labels.en;
+const href = lang === 'ja' ? 'https://vcandyhouse.booth.pm/items/8591002' : 'https://stellaberryvt.gumroad.com/l/ucvbf';
+---
+
+<Default />
+<a class="sb-buy-fab" href={href} target="_blank" rel="noopener" aria-label={label.long}>
+  <span class="sb-buy-fab__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304z" />
+      <path d="M9 11v-5a3 3 0 0 1 6 0v5" />
+    </svg>
+  </span>
+  <span class="sb-buy-fab__label sb-buy-fab__label--long">{label.long}</span>
+  <span class="sb-buy-fab__label sb-buy-fab__label--short">{label.short}</span>
+</a>
