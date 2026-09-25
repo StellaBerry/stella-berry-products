@@ -33,14 +33,11 @@ export default defineConfig({
       head: [
         // Google アナリティクス 4（測定 ID: G-38GDBW5CYK / ストリーム "Product Docs"）。
         // 全ページ・全言語の <head> に読み込まれる。BOOTH / Gumroad とは別ストリームで数値を分離。
-        {
-          tag: 'script',
-          attrs: { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-38GDBW5CYK' },
-        },
+        // 本番ホスト以外（localhost でのローカル確認・プレビュー）では読み込まない。
         {
           tag: 'script',
           content:
-            "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-38GDBW5CYK');",
+            "if(location.hostname==='stellaberry.github.io'){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-38GDBW5CYK';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-38GDBW5CYK');}",
         },
         {
           tag: 'script',
