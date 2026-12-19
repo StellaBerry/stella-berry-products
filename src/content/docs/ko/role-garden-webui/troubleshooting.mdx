@@ -17,7 +17,8 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
     - **설정 → 모델과 생성**에서 더 가벼운 모델(Gemma 4 12B, Qwen3.5 9B / 4B)로 변경해 보세요.
   </Card>
   <Card title="스마트폰에서 열리지 않음" icon="warning">
-    - PC와 스마트폰이 같은 Wi-Fi인지, Windows 방화벽에서 허용되었는지 확인하세요.
+    - PC와 스마트폰이 같은 Wi-Fi 또는 같은 Tailscale 계정(양쪽 모두 ON)인지, Windows 방화벽에서 허용되었는지 확인하세요.
+    - Android에서 Tailscale 연결이 안 되면 **프라이빗 DNS**를 **끄기** 또는 **자동**으로 설정하세요.
   </Card>
 </CardGrid>
 

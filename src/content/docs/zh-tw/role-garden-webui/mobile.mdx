@@ -1,6 +1,6 @@
 ---
-title: 手機連線
-description: 在同一 Wi-Fi 下掃描 QR 碼並輸入 PIN，即可在手機上使用 Role Garden WebUI。
+title: 手機連線（Wi-Fi / Tailscale）
+description: 在家使用同一 Wi-Fi，外出使用免費應用程式 Tailscale，即可透過手機或平板安全存取 Role Garden WebUI。
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -9,18 +9,48 @@ import shotQr from '../../../../assets/screenshots/settings-lan-qr.png';
 import shotTl from '../../../../assets/screenshots/timeline-mobile.png';
 import shotDm from '../../../../assets/screenshots/dm-mobile.png';
 
+預設僅限目前執行的電腦存取。開啟設定後，不僅能在**家中同一 Wi-Fi** 使用，也可透過您本人的 **Tailscale** 在**外出行動網路**下以加密連線安全存取。
+
 <figure class="rg-frame">
-  <Image src={shotQr} alt="手機連線 QR 碼與 PIN" />
-  <figcaption>在設定畫面掃碼並輸入 PIN 即可從手機開啟。</figcaption>
+  <Image src={shotQr} alt="Wi-Fi/Tailscale 切換 QR 碼與 PIN" />
+  <figcaption>在設定畫面切換 Wi-Fi / Tailscale，掃碼並輸入 PIN 即可從手機開啟。</figcaption>
 </figure>
+
+## 方式 1：在家透過同一 Wi-Fi 連線
 
 <Steps>
 
 1. 在電腦端開啟 **設定 → 連線・啟動・資料**。
-2. 將存取模式切換為 **「區域網路公開（需要 PIN）」**。
-3. 用手機掃描畫面中的 **QR 碼** 並輸入 **PIN**。
+2. 將存取模式切換為 **「同一 Wi-Fi / Tailscale 開放 · 需要 PIN」**。
+3. 用手機掃描畫面中的 **QR 碼** 並輸入 **6 位 PIN**。
 
 </Steps>
+
+## 方式 2：外出透過 Tailscale 連線（加密連線·推薦）
+
+**需要準備**
+- 在電腦與手機上安裝免費應用程式 **[Tailscale](https://tailscale.com/)**，並登入**同一帳號**
+
+<Steps>
+
+1. 在電腦與手機上都**開啟 Tailscale**。
+2. 在電腦端 **設定 → 連線・啟動・資料** 選擇 **「同一 Wi-Fi / Tailscale 開放 · 需要 PIN」**。
+3. 點擊 QR 碼上方的 **「Tailscale（外出可用）」** 按鈕並掃描更新後的 QR 碼。
+4. 在手機上輸入 **6 位 PIN** 即可使用。
+
+</Steps>
+
+<details>
+<summary>進階：Tailscale HTTPS 連線（加入主畫面 / PWA）</summary>
+
+在電腦上執行以下指令，應用程式會自動偵測 Tailnet 內部專用的 HTTPS 位址並在 QR 碼上方顯示 **Tailscale HTTPS（外出）** 標籤。
+
+```powershell
+tailscale serve --bg --https=8443 http://127.0.0.1:7880
+```
+
+**切勿開啟 `tailscale funnel`。**
+</details>
 
 <div class="rg-shot-row">
   <figure class="rg-frame">
@@ -34,5 +64,6 @@ import shotDm from '../../../../assets/screenshots/dm-mobile.png';
 </div>
 
 :::caution
-僅限在可信的家庭 Wi-Fi 內使用，請勿在公共 Wi-Fi 使用或直接公開到網際網路。
+- **使用 `Tailscale Funnel` 公開至網際網路違反使用條款**，應用程式也會自動阻擋此類請求。
+- Android 開啟 Tailscale 後若無法連線，請將系統的 **私人 DNS** 設為**關閉**或**自動**。
 :::

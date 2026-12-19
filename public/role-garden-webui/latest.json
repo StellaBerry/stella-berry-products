@@ -5,10 +5,10 @@
   "gumroad_url": "https://stellaberryvt.gumroad.com/l/ucvbf",
   "docs_url": "https://stellaberry.github.io/stella-berry-products/role-garden-webui/changelog/",
   "notes": {
-    "ja": "デスクトップアプリ化・推論エンジン内蔵・デザインと生成品質の全面リニューアル。",
-    "en": "Standalone desktop app, built-in inference engine, refreshed design, and improved generation quality.",
-    "ko": "단독 실행 데스크톱 앱 전환, 내장 추론 엔진, 디자인 및 생성 품질 전면 개편.",
-    "zh": "独立桌面应用化、内置推理引擎、界面与生成质量全面焕新。",
-    "zh-hant": "獨立桌面應用化、內建推論引擎、介面與生成品質全面翻新。"
+    "ja": "デスクトップアプリ化・推論エンジン内蔵・デザインと生成品質の全面リニューアル・Tailscale外出先スマホ接続対応。",
+    "en": "Standalone desktop app, built-in inference engine, refreshed design, improved generation quality, and official Tailscale mobile access.",
+    "ko": "단독 실행 데스크톱 앱 전환, 내장 추론 엔진, 디자인 및 생성 품질 전면 개편, Tailscale 외출용 스마트폰 연결 지원.",
+    "zh": "独立桌面应用化、内置推理引擎、界面与生成质量全面焕新、支持 Tailscale 外出手机连接。",
+    "zh-hant": "獨立桌面應用化、內建推論引擎、介面與生成品質全面翻新、支援 Tailscale 外出手機連線。"
   }
 }

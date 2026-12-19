@@ -1,6 +1,6 @@
 ---
-title: Mobile Access
-description: Open Role Garden WebUI from your phone or tablet on the same Wi-Fi using a QR code and PIN.
+title: Mobile Access (Wi-Fi / Tailscale)
+description: Open Role Garden WebUI from your phone or tablet on the same Wi-Fi, or securely away from home over your own Tailscale network.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -9,21 +9,55 @@ import shotQr from '../../../../assets/screenshots/settings-lan-qr.png';
 import shotTl from '../../../../assets/screenshots/timeline-mobile.png';
 import shotDm from '../../../../assets/screenshots/dm-mobile.png';
 
-By default, only the PC running the app can connect. Turn on **LAN access** to enjoy timelines and DMs from a phone or tablet on the same home Wi-Fi.
+By default, only the PC running the app can connect. Turn on remote access to enjoy timelines and DMs from a phone or tablet on the **same home Wi-Fi**, or securely over mobile data using your own **Tailscale** account.
 
 <figure class="rg-frame">
-  <Image src={shotQr} alt="QR code and PIN in Settings" />
-  <figcaption>Scan the QR code in Settings and enter the displayed PIN on your phone.</figcaption>
+  <Image src={shotQr} alt="QR code, Wi-Fi/Tailscale switcher, and PIN in Settings" />
+  <figcaption>Switch between Same Wi-Fi and Tailscale in Settings, scan the QR code, and enter the displayed PIN on your phone.</figcaption>
 </figure>
+
+## Option 1: Same home Wi-Fi
 
 <Steps>
 
 1. Open **Settings → Connection, Startup & Data** on your PC.
-2. Switch access mode to **LAN (PIN required)**.
+2. Switch access mode to **Same Wi-Fi / Tailscale with PIN**.
 3. Scan the **QR code** with your phone's camera.
-4. Enter the **PIN** shown on screen to start chatting.
+4. Enter the **6-digit PIN** shown on screen to start chatting.
 
 </Steps>
+
+## Option 2: Away from home with Tailscale (Encrypted · Recommended)
+
+With **Tailscale**, you can connect securely over 4G/5G or external networks with no router port forwarding.
+
+**What you need**
+- Install the free **[Tailscale](https://tailscale.com/)** app on both your PC and phone, signed into the **same account**
+
+<Steps>
+
+1. Turn **Tailscale ON** on both your PC and phone.
+2. In **Settings → Connection, Startup & Data** on your PC, choose **Same Wi-Fi / Tailscale with PIN**.
+3. Click the **Tailscale (Away from home)** button above the QR code and scan the updated QR code (or copy the URL).
+4. Enter the **6-digit PIN** on your phone.
+
+</Steps>
+
+:::tip[Combine with “Start on access” mode]
+If you want to connect while the PC window is closed, switch Startup Mode to **Start on access**. VRAM stays free until your phone opens the app.
+:::
+
+<details>
+<summary>Advanced: Tailscale HTTPS (PWA / Add to Home Screen)</summary>
+
+Run the following command on your PC to expose a Tailnet-only HTTPS URL (`https://your-pc.tailxxxx.ts.net:8443/`). Role Garden automatically detects it and adds a **Tailscale HTTPS (Away)** tab above the QR code.
+
+```powershell
+tailscale serve --bg --https=8443 http://127.0.0.1:7880
+```
+
+`tailscale serve` stays strictly private inside your Tailnet. **Never enable `tailscale funnel`.**
+</details>
 
 <div class="rg-shot-row">
   <figure class="rg-frame">
@@ -37,5 +71,7 @@ By default, only the PC running the app can connect. Turn on **LAN access** to e
 </div>
 
 :::caution
-Use LAN access only on a trusted home Wi-Fi network. Never expose it directly to the public internet or shared Wi-Fi.
+- **Exposing the app publicly via `Tailscale Funnel` is prohibited** by the Terms of Use and is automatically blocked by the app.
+- Always keep **PIN authentication enabled**, and use Tailscale instead of plain LAN HTTP on untrusted Wi-Fi.
+- On Android, if turning on Tailscale blocks connections, check that **Private DNS** is set to **Off** or **Automatic** (not a manual provider such as `dns.google`).
 :::

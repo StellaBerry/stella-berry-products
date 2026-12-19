@@ -1,6 +1,6 @@
 ---
-title: 手机连接
-description: 在同一 Wi-Fi 下扫描二维码并输入 PIN，即可在手机上使用 Role Garden WebUI。
+title: 手机连接（Wi-Fi / Tailscale）
+description: 在家使用同一 Wi-Fi，外出使用免费应用 Tailscale，即可通过手机或平板安全访问 Role Garden WebUI。
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -9,18 +9,48 @@ import shotQr from '../../../../assets/screenshots/settings-lan-qr.png';
 import shotTl from '../../../../assets/screenshots/timeline-mobile.png';
 import shotDm from '../../../../assets/screenshots/dm-mobile.png';
 
+默认仅限当前运行的电脑访问。开启设置后，不仅能在**家中同一 Wi-Fi** 使用，还可以通过您本人的 **Tailscale** 在**外出移动网络**下通过加密通道安全连接。
+
 <figure class="rg-frame">
-  <Image src={shotQr} alt="手机连接二维码与 PIN" />
-  <figcaption>在设置画面扫码并输入 PIN 即可从手机打开。</figcaption>
+  <Image src={shotQr} alt="Wi-Fi/Tailscale 切换二维码与 PIN" />
+  <figcaption>在设置画面切换 Wi-Fi / Tailscale，扫码并输入 PIN 即可从手机打开。</figcaption>
 </figure>
+
+## 方式 1：在家通过同一 Wi-Fi 连接
 
 <Steps>
 
 1. 在电脑端打开 **设置 → 连接·启动·数据**。
-2. 将访问模式切换为 **「局域网公开（需要 PIN）」**。
-3. 用手机扫描画面中的 **二维码** 并输入 **PIN**。
+2. 将访问模式切换为 **「同一 Wi-Fi / Tailscale 开放 · 需要 PIN」**。
+3. 用手机扫描画面中的 **二维码** 并输入 **6 位 PIN**。
 
 </Steps>
+
+## 方式 2：外出通过 Tailscale 连接（加密通道·推荐）
+
+**需要准备**
+- 在电脑和手机上安装免费应用 **[Tailscale](https://tailscale.com/)**，并登录**同一账号**
+
+<Steps>
+
+1. 在电脑和手机上都**开启 Tailscale**。
+2. 在电脑端 **设置 → 连接·启动·数据** 选择 **「同一 Wi-Fi / Tailscale 开放 · 需要 PIN」**。
+3. 点击二维码上方的 **「Tailscale（外出可用）」** 按钮并扫描更新后的二维码。
+4. 在手机上输入 **6 位 PIN** 即可使用。
+
+</Steps>
+
+<details>
+<summary>进阶：Tailscale HTTPS 连接（添加到主屏幕 / PWA）</summary>
+
+在电脑上运行以下命令，应用会自动识别 Tailnet 内部专用的 HTTPS 地址并在二维码上方显示 **Tailscale HTTPS（外出）** 标签。
+
+```powershell
+tailscale serve --bg --https=8443 http://127.0.0.1:7880
+```
+
+**切勿开启 `tailscale funnel`。**
+</details>
 
 <div class="rg-shot-row">
   <figure class="rg-frame">
@@ -34,5 +64,6 @@ import shotDm from '../../../../assets/screenshots/dm-mobile.png';
 </div>
 
 :::caution
-仅限在可信的家庭 Wi-Fi 内使用，请勿在公共 Wi-Fi 使用或直接公开到互联网。
+- **使用 `Tailscale Funnel` 向公网公开违反使用条款**，应用也会自动拦截此类请求。
+- Android 开启 Tailscale 后若无法连接，请将系统的 **私人 DNS** 设为**关闭**或**自动**。
 :::

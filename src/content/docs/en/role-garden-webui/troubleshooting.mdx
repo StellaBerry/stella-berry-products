@@ -19,7 +19,8 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
     - Closing other GPU-heavy apps can improve speed noticeably.
   </Card>
   <Card title="Phone can't connect" icon="warning">
-    - Confirm both PC and phone are on the same Wi-Fi.
+    - Confirm both PC and phone are on the same Wi-Fi, or signed into the same Tailscale account (turned ON on both devices).
+    - On Android with Tailscale, set **Private DNS** to **Off** or **Automatic** if connections drop (manual providers like `dns.google` can conflict).
     - Allow access if Windows Firewall prompts you, and check VPN or router client-isolation settings.
   </Card>
 </CardGrid>

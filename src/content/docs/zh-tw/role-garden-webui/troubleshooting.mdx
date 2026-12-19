@@ -17,7 +17,8 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
     - 可在 **設定 → 模型與生成** 中切換至更輕量的模型（如 Gemma 4 12B 或 Qwen3.5 9B / 4B）。
   </Card>
   <Card title="手機無法開啟" icon="warning">
-    - 確認電腦與手機位於同一 Wi-Fi，並在 Windows 防火牆提示時選擇允許存取。
+    - 確認電腦與手機位於同一 Wi-Fi 或同一 Tailscale 帳號（兩端皆已開啟），並在 Windows 防火牆提示時選擇允許存取。
+    - Android 開啟 Tailscale 後若無法連線，請將系統的 **私人 DNS** 設為**關閉**或**自動**。
   </Card>
 </CardGrid>
 
