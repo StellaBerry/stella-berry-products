@@ -1,19 +1,22 @@
 ---
 title: DM
-description: One-on-one conversations with partner characters — the heart of roleplay.
+description: One-on-one roleplay chat supporting dialogue, actions, expressions, and scene narration.
 ---
 
 import { Image } from 'astro:assets';
 import shot from '../../../../../assets/screenshots/dm-desktop.png';
+import shotCloseup from '../../../../../assets/screenshots/dm-roleplay-closeup.png';
 
-The screen for one-on-one conversations with partner characters — the heart of roleplay.
+<figure class="rg-frame">
+  <Image src={shot} alt="DM screen" />
+  <figcaption>Pick any character from the list to continue your conversation.</figcaption>
+</figure>
 
-<Image src={shot} alt="DM screen" class="rg-screenshot" />
+<figure class="rg-frame">
+  <Image src={shotCloseup} alt="Roleplay DM close-up" />
+  <figcaption>Expressive dialogue mixed with natural action and scene narration.</figcaption>
+</figure>
 
-- Beyond dialogue, it supports text with **movement, expressions, distance, gaze, and scene descriptions**.
-- After you send a message, the partner replies after a short while, showing "typing…" first rather than instantly.
-- The more you talk, the more the character remembers about you.
-
-:::note
-For how memory works, see [How It Works](/stella-berry-products/en/role-garden-webui/how-it-works/).
-:::
+- Mix spoken lines with **actions, expressions, gaze, and scene cues**.
+- Customize narration formatting anytime under **Settings → Shared Roleplay Format**.
+- Important moments are automatically noted in each character's local journal and recalled later.

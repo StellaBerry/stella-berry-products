@@ -1,15 +1,17 @@
 ---
 title: 通知
-description: キャラクターからの返信や反応を確認します。
+description: 自分の投稿に対するキャラクターからのリプライや反応をまとめて確認します。
 ---
 
 import { Image } from 'astro:assets';
 import shot from '../../../../assets/screenshots/notifications-desktop.png';
 
-キャラクターからの返信や反応を確認する画面です。
+キャラクターからのリプライや反応が集まる画面です。
 
-<Image src={shot} alt="通知画面" class="rg-screenshot" />
+<figure class="rg-frame">
+  <Image src={shot} alt="通知画面" />
+  <figcaption>自分の投稿に届いたキャラクターたちの返事を一覧で確認できます。</figcaption>
+</figure>
 
-- 相手キャラからの反応がここに集まります。
-- 新しい反応があるときは、ナビゲーションにバッジで知らせます。
-- 通知画面を開くと、その内容を確認できます。
+- 自分の投稿に新しい返信が届くと、ナビゲーションに通知バッジが出ます。
+- 通知をタップすると、該当の会話スレッドをすぐに開けます。

@@ -1,11 +1,9 @@
 /* Role Garden WebUI Documents — ブランドテーマ
-   ライト =「陽だまりの庭」(生成り × 深緑 × アプリコット) …… 既定
-   ダーク =「宵の庭」(深紺 × ラベンダー × 淡桃) …… 右上トグルで選択可
-   値はアプリの BUILTIN_THEMES と一致させている。 */
+   ライト =「ホワイト & アイリス」(既定)
+   ダーク =「チャコール & アイリス」(右上トグルで切替)
+   アプリ本体の既定カラーパレット(white_iris / charcoal_iris)と完全一致。 */
 
-/* ---------- 言語別フォント ----------
-   全言語で Noto ファミリーを使用する。英語本文にも和文フォールバックが混ざらないよう、
-   各言語の Noto を明示する。Starlight は --sl-font の後ろに標準フォールバックを自動連結する。 */
+/* ---------- 言語別フォント ---------- */
 :root:lang(ja) {
   --sl-font: 'Noto Sans JP';
 }
@@ -22,122 +20,378 @@
   --sl-font: 'Noto Sans TC';
 }
 
-/* ---------- ダーク：宵の庭 ---------- */
+/* ---------- ダーク：チャコール & アイリス ---------- */
 :root[data-theme='dark'] {
-  --sl-color-accent-low: #2b2e4e;
-  --sl-color-accent: #a48bf0;
-  --sl-color-accent-high: #c3b0f7;
-  --sl-color-white: #ffffff;
-  --sl-color-gray-1: #eceaf6;
-  --sl-color-gray-2: #dddbec;
-  --sl-color-gray-3: #a5a3be;
-  --sl-color-gray-4: #6f719b;
-  --sl-color-gray-5: #33365a;
-  --sl-color-gray-6: #242743;
-  --sl-color-black: #191a2a;
-  --sl-color-text: #eceaf6;
-  --sl-color-text-accent: #c3b0f7;
-  --sl-color-bg: #191a2a;
-  --sl-color-bg-nav: #242743;
-  --sl-color-bg-sidebar: #242743;
-  --sl-color-bg-inline-code: #2b2e4e;
-  --sl-color-hairline: #33365a;
-  --sl-color-hairline-light: #454879;
-  --sl-color-hairline-shade: #141522;
-  /* 差し色（淡桃）。注意書き等に使う。 */
-  --sb-warm: #e06a6a;
-  --sb-warm-border: #6b4a55;
+  --sl-color-accent-low: #232A4A;
+  --sl-color-accent: #818CF8;
+  --sl-color-accent-high: #B4BCFE;
+  --sl-color-white: #FFFFFF;
+  --sl-color-gray-1: #ECEFF7;
+  --sl-color-gray-2: #D4DAEA;
+  --sl-color-gray-3: #949DB5;
+  --sl-color-gray-4: #5C6580;
+  --sl-color-gray-5: #2B3144;
+  --sl-color-gray-6: #191C26;
+  --sl-color-black: #12141C;
+  --sl-color-text: #ECEFF7;
+  --sl-color-text-accent: #A5AEFF;
+  --sl-color-bg: #12141C;
+  --sl-color-bg-nav: #191C26;
+  --sl-color-bg-sidebar: #191C26;
+  --sl-color-bg-inline-code: #232838;
+  --sl-color-hairline: #2B3144;
+  --sl-color-hairline-light: #353D56;
+  --sl-color-hairline-shade: #0D0F15;
+  --rg-surface: #191C26;
+  --rg-surface-soft: #202432;
+  --rg-button-bg: #5562EA;
+  --rg-button-bg-hover: #6773F2;
+  --rg-button-text: #FFFFFF;
+  --rg-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --rg-shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.24);
+  --sb-warm: #E2626B;
+  --sb-warm-border: #6E3B42;
+  --sb-ok: #52B788;
 }
 
-/* ---------- ライト：陽だまりの庭（既定） ---------- */
+/* ---------- ライト：ホワイト & アイリス（既定） ---------- */
 :root[data-theme='light'] {
-  --sl-color-accent-low: #dfeee4;
-  --sl-color-accent: #3f7d5a;
-  --sl-color-accent-high: #2f6547;
-  --sl-color-white: #2b3528;
-  --sl-color-gray-1: #33402f;
-  --sl-color-gray-2: #3e4b3a;
-  --sl-color-gray-3: #7a8471;
-  --sl-color-gray-4: #a7a891;
-  --sl-color-gray-5: #e2dac8;
-  --sl-color-gray-6: #f4f0e4;
-  --sl-color-gray-7: #faf6ee;
-  --sl-color-black: #faf6ee;
-  --sl-color-text: #33402f;
-  --sl-color-text-accent: #2f6547;
-  --sl-color-bg: #faf6ee;
-  --sl-color-bg-nav: #ffffff;
-  --sl-color-bg-sidebar: #f4f0e4;
-  --sl-color-bg-inline-code: #efe8da;
-  --sl-color-hairline: #e2dac8;
-  --sl-color-hairline-light: #efe8da;
-  --sl-color-hairline-shade: #efe8da;
-  /* 差し色（アプリコット）。 */
-  --sb-warm: #c65d4a;
-  --sb-warm-border: #e3b3a6;
+  --sl-color-accent-low: #E7EAFD;
+  --sl-color-accent: #4F5BD5;
+  --sl-color-accent-high: #3B45B2;
+  --sl-color-white: #161924;
+  --sl-color-gray-1: #1E2230;
+  --sl-color-gray-2: #3A4154;
+  --sl-color-gray-3: #5C6478;
+  --sl-color-gray-4: #9BA3B8;
+  --sl-color-gray-5: #DFE3EE;
+  --sl-color-gray-6: #EEF0F7;
+  --sl-color-gray-7: #F5F6FA;
+  --sl-color-black: #F5F6FA;
+  --sl-color-text: #161924;
+  --sl-color-text-accent: #3F4AC0;
+  --sl-color-bg: #F5F6FA;
+  --sl-color-bg-nav: #FFFFFF;
+  --sl-color-bg-sidebar: #EEF0F7;
+  --sl-color-bg-inline-code: #E7EAF4;
+  --sl-color-hairline: #DFE3EE;
+  --sl-color-hairline-light: #EAEDF5;
+  --sl-color-hairline-shade: #E3E7F2;
+  --rg-surface: #FFFFFF;
+  --rg-surface-soft: #EEF0F7;
+  --rg-button-bg: #4F5BD5;
+  --rg-button-bg-hover: #3F4AC0;
+  --rg-button-text: #FFFFFF;
+  --rg-shadow: 0 12px 30px rgba(22, 25, 36, 0.08);
+  --rg-shadow-soft: 0 4px 16px rgba(22, 25, 36, 0.06);
+  --sb-warm: #C93B47;
+  --sb-warm-border: #EAC0C4;
+  --sb-ok: #25855A;
 }
 
-/* ---------- しくみページの図（ライト/ダークに追従） ---------- */
-.rg-figure {
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: 12px;
-  background: var(--sl-color-bg-nav);
-  padding: 12px;
-  margin: 1.25rem 0;
+/* ---------- 全体タイポグラフィ・余白調整 ---------- */
+.sl-markdown-content {
+  line-height: 1.75;
 }
-.rg-figure svg {
+/* Starlight の隣接要素 margin-top: 1rem が Grid / Flex の右側カードを押し下げるのを防止 */
+.sl-markdown-content :is(.rg-cta-row, .rg-shot-row, .rg-feature, .rg-trust-grid, .rg-req-grid, .rg-pair-grid) > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.sl-markdown-content h2 {
+  margin-top: 2.4rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+  letter-spacing: -0.015em;
+}
+.sl-markdown-content table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.94rem;
+}
+.sl-markdown-content th {
+  background: var(--rg-surface-soft);
+  color: var(--sl-color-text);
+  font-weight: 700;
+}
+.sl-markdown-content th,
+.sl-markdown-content td {
+  border: 1px solid var(--sl-color-hairline);
+  padding: 0.65rem 0.85rem;
+}
+
+/* Starlight LinkButton のコントラスト保証 */
+.sl-link-button.primary {
+  background: var(--rg-button-bg);
+  border-color: var(--rg-button-bg);
+  color: var(--rg-button-text);
+}
+.sl-link-button.primary:hover {
+  background: var(--rg-button-bg-hover);
+  border-color: var(--rg-button-bg-hover);
+  color: var(--rg-button-text);
+}
+
+/* ---------- トップページ：ヒーロー & ビジュアル構成 ---------- */
+img.rg-lockup {
+  max-width: min(100%, 460px);
   width: 100%;
   height: auto;
+  margin: 0.25rem 0 0.75rem;
+}
+:root[data-theme='light'] img.rg-lockup.light\:sl-hidden,
+:root[data-theme='dark'] img.rg-lockup.dark\:sl-hidden {
+  display: none !important;
+}
+:root[data-theme='light'] img.rg-lockup.dark\:sl-hidden,
+:root[data-theme='dark'] img.rg-lockup.light\:sl-hidden {
   display: block;
 }
-.rg-figcaption {
+.sl-markdown-content table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.rg-hero-lead {
+  font-size: 1.12rem;
+  line-height: 1.75;
+  color: var(--sl-color-text);
+  margin: 0.5rem 0 1.25rem;
+}
+
+.rg-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 1rem 0 1.5rem;
+}
+
+.rg-cta-primary,
+.rg-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.rg-cta-primary {
+  background: var(--rg-button-bg);
+  color: var(--rg-button-text) !important;
+  box-shadow: 0 4px 14px rgba(79, 91, 213, 0.24);
+}
+.rg-cta-primary:hover {
+  background: var(--rg-button-bg-hover);
+  transform: translateY(-1px);
+}
+.rg-cta-secondary {
+  background: var(--rg-surface);
+  color: var(--sl-color-text) !important;
+  border: 1px solid var(--sl-color-hairline-light);
+}
+.rg-cta-secondary:hover {
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-text-accent) !important;
+}
+
+/* スクリーンショットフレーム & クロップ画像 */
+.rg-frame {
+  margin: 1.25rem 0;
+  padding: 8px;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 14px;
+  background: var(--rg-surface);
+  box-shadow: var(--rg-shadow);
+}
+.rg-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  margin: 0;
+}
+.rg-frame figcaption {
+  margin: 0.6rem 0.4rem 0.2rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
   color: var(--sl-color-gray-3);
-  font-size: 0.85rem;
-  margin-top: 0.5rem;
   text-align: center;
 }
 
-/* 図中のトークン（SVGはcurrentColor/変数で着色） */
-.rg-figure {
-  --fig-line: var(--sl-color-gray-4);
-  --fig-line-strong: var(--sl-color-gray-3);
-  --fig-surface: var(--sl-color-bg);
-  --fig-surface-2: var(--sl-color-bg-sidebar);
-  --fig-node: var(--sl-color-bg-nav);
-  --fig-text: var(--sl-color-text);
-  --fig-muted: var(--sl-color-gray-3);
-  --fig-accent: var(--sl-color-accent);
-}
-
-/* アプリのスクリーンショット */
 img.rg-screenshot {
+  display: block;
+  width: 100%;
+  height: auto;
   border: 1px solid var(--sl-color-hairline);
   border-radius: 12px;
   margin: 1rem 0;
-  height: auto;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--rg-shadow-soft);
 }
+
 .rg-shot-row {
   display: flex;
-  gap: 16px;
+  gap: 18px;
   flex-wrap: wrap;
   align-items: flex-start;
+  margin: 1.25rem 0;
 }
+.rg-shot-row figure.rg-frame,
 .rg-shot-row img.rg-screenshot {
-  max-width: 300px;
+  max-width: 280px;
   width: 100%;
-  margin: 0.5rem 0;
+  margin: 0;
 }
 
-/* トップページの文字ロゴ（ロックアップ） */
-img.rg-lockup {
-  max-width: 540px;
+/* 2カラム特徴紹介（画像 + 解説） */
+.rg-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  margin: 1.6rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 14px;
+  background: var(--rg-surface);
+  box-shadow: var(--rg-shadow-soft);
+}
+.rg-feature--reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+.rg-feature--reverse .rg-feature__media {
+  order: 2;
+}
+.rg-feature__media {
+  margin: 0;
+}
+.rg-feature__media img {
+  display: block;
   width: 100%;
   height: auto;
-  margin: 0.75rem 0 0.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--sl-color-hairline);
+}
+.rg-feature__media figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--sl-color-gray-3);
+  text-align: center;
+}
+.rg-feature__body {
+  margin: 0;
+}
+.rg-feature__eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--sl-color-text-accent);
+  background: var(--sl-color-accent-low);
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.55rem;
+}
+.rg-feature__body h3 {
+  margin: 0 0 0.55rem !important;
+  font-size: 1.18rem;
+  line-height: 1.4;
+}
+.rg-feature__body p {
+  margin: 0 !important;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--sl-color-gray-2);
 }
 
-/* 「注意」系の小さなピル（差し色） */
+/* 安心ポイント 3〜4列グリッド */
+.rg-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.25rem 0;
+}
+.rg-trust-item {
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 12px;
+  background: var(--rg-surface);
+}
+.rg-trust-item strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--sl-color-text);
+  margin-bottom: 0.3rem;
+}
+.rg-trust-item p {
+  margin: 0 !important;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--sl-color-gray-3);
+}
+
+/* 購入前チェック 2分割ボックス */
+.rg-req-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0 1.4rem;
+}
+.rg-req-box {
+  padding: 1.1rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid var(--sl-color-hairline);
+  background: var(--rg-surface);
+}
+.rg-req-box--auto {
+  border-color: color-mix(in srgb, var(--sl-color-accent) 42%, var(--sl-color-hairline));
+  background: color-mix(in srgb, var(--sl-color-accent-low) 45%, var(--rg-surface));
+}
+.rg-req-box h3 {
+  margin: 0 0 0.55rem !important;
+  font-size: 1rem;
+}
+.rg-req-box ul {
+  margin: 0 !important;
+  padding-left: 1.2rem;
+  font-size: 0.93rem;
+}
+.rg-req-box li + li {
+  margin-top: 0.3rem;
+}
+
+/* 2枚並び比較（ライト／ダーク等） */
+.rg-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.rg-pair-grid figure {
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 12px;
+  background: var(--rg-surface);
+}
+.rg-pair-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.rg-pair-grid figcaption {
+  margin: 0.45rem 0.25rem 0.15rem;
+  font-size: 0.82rem;
+  color: var(--sl-color-gray-3);
+  text-align: center;
+}
+
+/* 「注意」系の小さなピル */
 .sb-pill-warm {
   display: inline-block;
   font-size: 0.8rem;
@@ -147,7 +401,34 @@ img.rg-lockup {
   padding: 2px 10px;
 }
 
-/* しくみページの図：SVG要素のクラス（インラインstyleを避け、テーマ変数で着色） */
+/* ---------- しくみページの図（ライト/ダークに追従） ---------- */
+.rg-figure {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 14px;
+  background: var(--rg-surface);
+  padding: 14px;
+  margin: 1.25rem 0;
+  box-shadow: var(--rg-shadow-soft);
+  --fig-line: var(--sl-color-gray-4);
+  --fig-line-strong: var(--sl-color-gray-3);
+  --fig-surface: var(--sl-color-bg);
+  --fig-surface-2: var(--sl-color-bg-sidebar);
+  --fig-node: var(--rg-surface);
+  --fig-text: var(--sl-color-text);
+  --fig-muted: var(--sl-color-gray-3);
+  --fig-accent: var(--sl-color-accent);
+}
+.rg-figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.rg-figcaption {
+  color: var(--sl-color-gray-3);
+  font-size: 0.85rem;
+  margin-top: 0.55rem;
+  text-align: center;
+}
 .rg-figure text { font-family: var(--__sl-font, system-ui, -apple-system, 'Segoe UI', sans-serif); }
 .rg-figure .f-boxOuter { fill: var(--fig-surface-2); stroke: var(--fig-line-strong); stroke-width: 2; }
 .rg-figure .f-boxPC { fill: var(--fig-node); stroke: var(--fig-line-strong); stroke-width: 2; }
@@ -161,20 +442,18 @@ img.rg-lockup {
 .rg-figure .f-acc { fill: var(--fig-accent); font-size: 11px; font-weight: 600; }
 .rg-figure .f-accStroke { stroke: var(--fig-accent); fill: none; }
 
-/* ---------- 全ページ右下の「購入はこちら」ボタン ----------
-   円(バッグ)+右にカプセル。カプセルの左端は円の中心線、下端は円の下端に揃える。
-   z-index はモバイルメニュー(5)・目次(4)より下に置き、メニュー展開時は隠れる。 */
+/* ---------- 全ページ右下の「購入はこちら」ボタン ---------- */
 .sb-buy-fab {
-  --fab-circle: 56px;
+  --fab-circle: 54px;
   position: fixed;
   right: 16px;
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   z-index: 3;
   display: flex;
   align-items: flex-end;
-  color: var(--sl-color-black);
+  color: #FFFFFF;
   text-decoration: none;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(0 6px 14px rgba(22, 25, 36, 0.24));
 }
 .sb-buy-fab__icon {
   position: relative;
@@ -182,19 +461,21 @@ img.rg-lockup {
   width: var(--fab-circle);
   height: var(--fab-circle);
   border-radius: 50%;
-  background: var(--sl-color-accent);
+  background: var(--rg-button-bg);
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .sb-buy-fab__label {
   margin-left: calc(var(--fab-circle) / -2);
-  padding: 9px 16px 9px 34px;
+  padding: 10px 18px 10px 34px;
   border-radius: 0 999px 999px 0;
-  background: var(--sl-color-accent);
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.3;
+  background: var(--rg-button-bg);
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.25;
   white-space: nowrap;
 }
 .sb-buy-fab__label--short {
@@ -202,12 +483,25 @@ img.rg-lockup {
 }
 .sb-buy-fab:hover .sb-buy-fab__icon,
 .sb-buy-fab:hover .sb-buy-fab__label {
-  background: var(--sl-color-accent-high);
+  background: var(--rg-button-bg-hover);
 }
 .sb-buy-fab:focus-visible {
   outline: 2px solid var(--sl-color-accent-high);
   outline-offset: 3px;
   border-radius: 999px;
+}
+
+@media (max-width: 780px) {
+  .rg-feature,
+  .rg-feature--reverse,
+  .rg-trust-grid,
+  .rg-req-grid,
+  .rg-pair-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rg-feature--reverse .rg-feature__media {
+    order: 0;
+  }
 }
 @media (max-width: 600px) {
   .sb-buy-fab {
@@ -216,8 +510,8 @@ img.rg-lockup {
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
   .sb-buy-fab__icon svg {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
   }
   .sb-buy-fab__label {
     padding: 8px 12px 8px 30px;
@@ -228,6 +522,10 @@ img.rg-lockup {
   }
   .sb-buy-fab__label--short {
     display: inline;
+  }
+  .rg-shot-row figure.rg-frame,
+  .rg-shot-row img.rg-screenshot {
+    max-width: 100%;
   }
 }
 @media print {

@@ -1,19 +1,24 @@
 ---
 title: DM
-description: 相手キャラと一対一で会話する、ロールプレイの中心となる画面です。
+description: 相手キャラクターと一対一で会話する画面。セリフだけでなく行動や表情の描写にも対応しています。
 ---
 
 import { Image } from 'astro:assets';
 import shot from '../../../../assets/screenshots/dm-desktop.png';
+import shotCloseup from '../../../../assets/screenshots/dm-roleplay-closeup.png';
 
-相手キャラクターと一対一で会話する、ロールプレイの中心の画面です。
+相手キャラクターと一対一でやり取りする、ロールプレイの中心になる画面です。
 
-<Image src={shot} alt="DM画面" class="rg-screenshot" />
+<figure class="rg-frame">
+  <Image src={shot} alt="DM画面全体" />
+  <figcaption>左のリストから相手を選んで、すぐに会話を続けられます。</figcaption>
+</figure>
 
-- セリフだけでなく、**動き・表情・距離・視線・場面描写** を含む文章にも対応します。
-- 送信後、しばらくすると相手が返信します（すぐには「入力中…」を出さず、少し間を置く演出があります）。
-- 会話を重ねるほど、キャラクターはあなたのことを覚えていきます。
+<figure class="rg-frame">
+  <Image src={shotCloseup} alt="セリフと行動描写の会話拡大" />
+  <figcaption>括弧書きの行動描写や情景を含めた、自然なキャッチボールができます。</figcaption>
+</figure>
 
-:::note
-記憶のしくみについては [しくみ](/stella-berry-products/role-garden-webui/how-it-works/) を参照してください。
-:::
+- セリフだけでなく、**動き・表情・視線・距離・場面描写** を交えたやり取りができます。
+- ロールの書き方（括弧の種類や改行など）は、「設定」画面の **共通のロール書式** から好みに合わせて決められます。
+- 会話を重ねるほど出来事や関係性がPC内の記録帳に残り、次のやり取りにも自然に反映されます。

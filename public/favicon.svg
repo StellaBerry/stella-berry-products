@@ -1,20 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="107 108 1004 1004" role="img" aria-label="Role Garden WebUI">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Role Garden WebUI">
   <defs>
-    <linearGradient id="bg" x1="15%" y1="0%" x2="85%" y2="100%">
-      <stop offset="0%" stop-color="#2E5E44"/>
-      <stop offset="55%" stop-color="#3F7D5A"/>
-      <stop offset="100%" stop-color="#5AA075"/>
+    <linearGradient id="rg-iris-bg" x1="12%" y1="6%" x2="88%" y2="96%">
+      <stop offset="0%" stop-color="#6E7CFA"/>
+      <stop offset="46%" stop-color="#4F5BD5"/>
+      <stop offset="100%" stop-color="#282F7A"/>
     </linearGradient>
-    <radialGradient id="gloss" cx="32%" cy="24%" r="48%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    <radialGradient id="rg-top-glow" cx="30%" cy="20%" r="58%">
+      <stop offset="0%" stop-color="#AEB8FF" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#7B87FA" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#282F7A" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="rg-bottom-depth" cx="76%" cy="86%" r="52%">
+      <stop offset="0%" stop-color="#191D4D" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#191D4D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rg-rim" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0D1030" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="rg-mark-fill" x1="25%" y1="10%" x2="75%" y2="95%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EEF1FF"/>
+    </linearGradient>
+    <filter id="rg-glyph-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#141842" flood-opacity="0.26"/>
+    </filter>
+  <mask id="rg-glyph-cut">
+    <rect x="0" y="0" width="512" height="512" fill="#ffffff"/>
+    <!-- Twin leaves forming a balanced blooming sprout optically centered inside the bubble -->
+    <!-- Left leaf: curves gracefully up-left from center stem base -->
+    <path d="M 248 292 C 206 280 168 248 166 202 C 165 186 171 177 181 173 C 218 171 250 200 253 252 Z" fill="#000000"/>
+    <!-- Right leaf: taller hero leaf curving up-right -->
+    <path d="M 264 278 C 266 212 306 164 360 156 C 374 154 382 162 380 175 C 374 228 336 270 276 280 Z" fill="#000000"/>
+    <!-- Smooth rounded stem linking down with balanced white bottom cushion -->
+    <path d="M 256 248 L 256 308" stroke="#000000" stroke-width="25" stroke-linecap="round"/>
+    <!-- Crisp 4-point garden sparkle nestled cleanly above left leaf -->
+    <path d="M 234 114 C 236 132 243 139 261 141 C 243 143 236 150 234 168 C 232 150 225 143 207 141 C 225 139 232 132 234 114 Z" fill="#000000"/>
+  </mask>
+
   </defs>
-  <circle cx="609" cy="610" r="502" fill="url(#bg)"/>
-  <circle cx="609" cy="610" r="502" fill="url(#gloss)"/>
-  <g fill="none" stroke="#ffffff" stroke-width="104" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M 929 425 A 370 370 0 1 0 803 925"/>
-    <path d="M 788 628 H 980 A 370 370 0 0 1 803 925"/>
-    <path d="M 426 900 V 381 H 594 C 665 381 708 428 708 503 C 708 577 655 626 594 626 H 535 L 803 925"/>
+  <!-- Circular base -->
+  <circle cx="256" cy="256" r="248" fill="url(#rg-iris-bg)"/>
+  <circle cx="256" cy="256" r="248" fill="url(#rg-top-glow)"/>
+  <circle cx="256" cy="256" r="248" fill="url(#rg-bottom-depth)"/>
+  <circle cx="256" cy="256" r="243" fill="none" stroke="url(#rg-rim)" stroke-width="4"/>
+  <!-- Centered emblem glyph (scaled to ~75% with gentle optical offset balancing the tail) -->
+  <g transform="translate(260, 255) scale(0.75) translate(-256, -242)" filter="url(#rg-glyph-shadow)">
+    <g mask="url(#rg-glyph-cut)">
+      <path d="M 256 82 C 358 82 434 146 434 234 C 434 322 358 384 256 384 C 226 384 198 378 174 368 C 150 386 116 406 86 410 C 79 411 75 404 79 398 C 96 374 108 350 112 328 C 90 302 78 270 78 234 C 78 146 154 82 256 82 Z" fill="url(#rg-mark-fill)"/>
+    </g>
   </g>
 </svg>

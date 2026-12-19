@@ -1,0 +1,14 @@
+{
+  "release_version": "2.0",
+  "date": "2026-12-20",
+  "booth_url": "https://vcandyhouse.booth.pm/items/8591002",
+  "gumroad_url": "https://stellaberryvt.gumroad.com/l/ucvbf",
+  "docs_url": "https://stellaberry.github.io/stella-berry-products/role-garden-webui/changelog/",
+  "notes": {
+    "ja": "デスクトップアプリ化・推論エンジン内蔵・デザインと生成品質の全面リニューアル。",
+    "en": "Standalone desktop app, built-in inference engine, refreshed design, and improved generation quality.",
+    "ko": "단독 실행 데스크톱 앱 전환, 내장 추론 엔진, 디자인 및 생성 품질 전면 개편.",
+    "zh": "独立桌面应用化、内置推理引擎、界面与生成质量全面焕新。",
+    "zh-hant": "獨立桌面應用化、內建推論引擎、介面與生成品質全面翻新。"
+  }
+}

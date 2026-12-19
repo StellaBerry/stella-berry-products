@@ -1,30 +1,86 @@
 ---
-title: How to Update
-description: Just extract the new zip and launch it. Your data carries over automatically.
+title: How to Update & Migrate
+description: Remove unused Ollama from v1.0 / v1.1 safely, import your characters and chats into v2.0, or update between v2 releases.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-Each new version extracts into its own folder, so nothing is overwritten. Your characters, posts, and settings are stored outside the app folder, so **simply launching the new version carries everything over automatically**.
+Your characters, chats, images, and models are stored separately from the app folder (`Documents\RoleGardenWebUI\` by default).
+**Starting with v2.0, Ollama and bundled Python are no longer required** — the app uses its own built-in inference engine.
 
-## Update steps
+## Migrating from v1.0 / v1.1 (Removing unused Ollama)
+
+If you used v1.0 or v1.1, leaving Ollama and its old models installed can waste several to 20+ GB of disk space. Clean up only the unused pieces first, then carry your data straight into v2.0.
+
+<div class="rg-req-grid">
+  <div class="rg-req-box">
+    <h3>No longer needed in v2.0</h3>
+    <ul>
+      <li><strong>Ollama</strong> (unless you use it with other local AI tools)</li>
+      <li><strong>Old Ollama models</strong> (such as `gemma4`, several to 20+ GB)</li>
+      <li><strong>Old app folder</strong> and old `Role Garden WebUI Launcher.exe` shortcuts</li>
+    </ul>
+  </div>
+  <div class="rg-req-box rg-req-box--auto">
+    <h3>Kept and carried over to v2.0</h3>
+    <ul>
+      <li>Characters, worlds, and profiles</li>
+      <li>DMs, timelines, replies, and voice analysis history</li>
+      <li>Avatars, standing images, banners, and custom palettes</li>
+    </ul>
+  </div>
+</div>
+
+### Step-by-step migration
 
 <Steps>
 
-1. Quit Role Garden WebUI (use the launcher's stop button, or `stop_role_garden_webui.bat`).
+1. **Remove unused v1 items with the old uninstaller**
 
-2. Download the new zip from the store where you purchased (BOOTH / Gumroad) and extract it anywhere you like (extraction creates a folder such as `RoleGardenWebUI_v1_1`).
+   Open **`Role Garden WebUI Uninstaller.exe`** inside your old v1.0 / v1.1 folder.
 
-3. Open the `RoleGardenWebUI` folder inside it and start "Role Garden WebUI Launcher.exe". Confirm everything works as usual — no reconfiguration is needed.
+   - **Check**: **"Shortcuts"**, **"Ollama"**, **"Local LLM models"**
+     (If other local AI tools use Ollama, check **"Shortcuts"** only and keep Ollama.)
+   - **Leave UNCHECKED**: **"User database"** (this keeps all characters, chats, and images safe)
+   - Click **"Uninstall"**, then close the window when finished.
 
-4. If you have a desktop shortcut, recreate it (the old shortcut still points to the previous version's folder). Delete the old shortcut, then right-click the new "Role Garden WebUI Launcher.exe" → "Send to" → "Desktop (create shortcut)".
+2. **Extract `RoleGardenWebUI_v2_0.zip` and launch v2.0**
 
-5. Once the new version is confirmed working, you can delete the previous version's folder entirely.
+   Download and extract `RoleGardenWebUI_v2_0.zip`, then double-click **`RoleGardenWebUI.exe`**.
+
+   - Data stored in the default `Documents\RoleGardenWebUI\` folder is detected automatically.
+   - If your old data lives elsewhere, select that folder in **Step 1** of setup (or later under **Settings → Connection, Startup & Data**) to import it with an automatic backup.
+
+3. **Let v2.0 prepare the new engine and model**
+
+   Review the recommended model in **Step 2** and click **Start**. v2.0 downloads the matching inference engine and AI model automatically in the background.
+
+4. **Verify your data, then delete the old app folder**
+
+   Once your characters and chat history appear in v2.0, delete the old v1.0 / v1.1 app folder and recreate any desktop shortcut from the new **`RoleGardenWebUI.exe`**.
 
 </Steps>
 
-## Notes
+:::caution[Keep "User database" unchecked]
+Checking **"User database"** in the old uninstaller permanently deletes your characters, chat history, and images. Make sure it stays unchecked when migrating to v2.0.
+:::
 
-- Downloaded AI models and Ollama are reused as they are. No re-download is needed.
-- If you use the app from your phone (LAN access), the Windows Firewall permission dialog may appear again on the first launch after updating. Choose "Allow access".
-- (Advanced) Only if you created a `models_custom.txt` yourself, copy it into the new folder.
+:::note[If you installed Ollama manually]
+If no other tool uses Ollama, you can also remove it from **Windows Settings → Apps**. To free leftover model files, delete `%USERPROFILE%\.ollama`.
+:::
+
+## Updating between v2 releases
+
+Starting with v2.0, the app notifies you when a newer release is available (you can turn update checks off anytime in **Settings → Connection, Startup & Data**).
+
+<Steps>
+
+1. Click **Open store page** from the top banner (or Settings) and download the latest zip from Gumroad or BOOTH.
+2. Click **Choose zip & update** in the app (or drag and drop the downloaded zip into Settings).
+3. Click **Update & restart**. The app backs up your data, extracts and applies the update in place, and relaunches automatically with all data, models, and shortcuts preserved.
+
+</Steps>
+
+:::note[Manual update option]
+You can also close the app, extract the new zip yourself, and launch **`RoleGardenWebUI.exe`** as usual.
+:::

@@ -1,16 +1,16 @@
 ---
 title: Profile
-description: Set the name, display name, profile, icon, and header of the character you play as.
+description: Customize your active character's name, bio, avatar, header banner, and standing portrait.
 ---
 
 import { Image } from 'astro:assets';
 import shot from '../../../../../assets/screenshots/profile-desktop.png';
 
-The screen for "your character" — the SNS-account-like persona you operate.
+<figure class="rg-frame">
+  <Image src={shot} alt="Profile screen" />
+  <figcaption>Your character's avatar, header banner, bio, and timeline posts in one place.</figcaption>
+</figure>
 
-<Image src={shot} alt="Profile screen" class="rg-screenshot" />
-
-- Set the **name / display name**.
-- Write a **profile text** describing the person.
-- Set an **icon image / header image** (images are for display only and are not used as AI input).
-- You can create multiple characters and switch between them.
+- Set **name / display name**, **bio**, and **appearance summary**.
+- Upload **avatar**, **header**, and **standing portrait** images.
+- Create multiple personas and switch between them whenever you like.

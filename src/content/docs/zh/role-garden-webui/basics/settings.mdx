@@ -1,17 +1,42 @@
 ---
 title: 设置
-description: 切换主题·UI风格·调色板·语言·LAN公开等。
+description: 外观主题、语言、模型管理、角色扮演格式、咨询对话与局域网连接设置。
 ---
 
 import { Image } from 'astro:assets';
 import shot from '../../../../../assets/screenshots/settings-desktop.png';
+import shotDark from '../../../../../assets/screenshots/theme-dark-preview.png';
+import shotModel from '../../../../../assets/screenshots/settings-model-closeup.png';
+import shotConsult from '../../../../../assets/screenshots/settings-consult-closeup.png';
+import shotQr from '../../../../../assets/screenshots/settings-lan-qr.png';
 
-调整外观和行为的画面。
+<figure class="rg-frame">
+  <Image src={shot} alt="外观与语言设置" />
+  <figcaption>内置 11 套统一命名的配色方案，并支持扁平 / 新拟态质感切换。</figcaption>
+</figure>
 
-<Image src={shot} alt="设置画面" class="rg-screenshot" />
+<div class="rg-pair-grid">
+  <figure>
+    <Image src={shot} alt="白色与鸢尾紫" />
+    <figcaption>默认浅色：白色与鸢尾紫</figcaption>
+  </figure>
+  <figure>
+    <Image src={shotDark} alt="炭灰与鸢尾紫" />
+    <figcaption>默认深色：炭灰与鸢尾紫</figcaption>
+  </figure>
+</div>
 
-- **主题**: 切换浅色(向阳庭园)/深色(黄昏庭园)等。
-- **UI风格**: 切换扁平/新拟态显示。
-- **调色板**: 选择喜欢的配色。
-- **语言**: 日语·英语·韩语·简体中文·繁体中文5种语言。
-- **LAN公开**: 允许手机·平板连接([手机连接](/stella-berry-products/zh/role-garden-webui/mobile/))。
+<figure class="rg-frame">
+  <Image src={shotModel} alt="模型选择" />
+  <figcaption>自动推荐适合你电脑的模型，随时可以切换。</figcaption>
+</figure>
+
+<figure class="rg-frame">
+  <Image src={shotConsult} alt="设置与角色咨询" />
+  <figcaption>通过咨询对话完善设定与描写格式，并可试演预览。</figcaption>
+</figure>
+
+<figure class="rg-frame">
+  <Image src={shotQr} alt="手机二维码" />
+  <figcaption>同一 Wi-Fi 下扫码即可在手机上打开。</figcaption>
+</figure>

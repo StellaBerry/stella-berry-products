@@ -1,23 +1,25 @@
 ---
 title: Changelog
-description: Important announcements, updates, and notices about changes to the Terms of Use for Role Garden WebUI.
+description: Release notes and updates for Role Garden WebUI.
 ---
 
-Important announcements, updates, and notices about changes to the Terms of Use are posted here.
+## v2.0 — 2026.12.20
 
-## v1.1　2026.07.20
+**Standalone desktop app, built-in inference engine, refreshed design, and improved generation quality.**
 
-**Maintenance update.** This update focuses on fixing usability issues. Your posts, DMs, and settings carry over automatically the first time you start the new version. See [How to Update](/stella-berry-products/en/role-garden-webui/update/) for the steps.
+- Rebuilt as a native Windows desktop app (`RoleGardenWebUI.exe`) with automatic background engine startup and shutdown — no Python, Ollama, or external browser launcher required.
+- Added automatic PC hardware detection with background downloads for the matching inference engine and recommended AI model.
+- Updated `Muse Glimmer 1.5 30B` to the official quantized model with runtime orthogonal control vector support, improving persona consistency, time-of-day awareness, thread context, cross-language generation, and voice analysis reliability.
+- Added per-character local memory/background/role-style files, plus dedicated **first-person pronoun**, **how they address you**, and **Insert Template** controls in the character editor.
+- Reorganized Settings with a unified roleplay format, consultation chat (with undo), and safe preview replies.
+- Refreshed default themes to **White & Iris** (Light) and **Charcoal & Iris** (Dark), unified all 11 built-in palette names across 5 languages, and redesigned icons, favicon, titlebar mark, and website lockup logos.
+- Added one-step v1.0 / v1.1 data import. See [How to Update & Migrate](/stella-berry-products/en/role-garden-webui/update/) to remove unused Ollama files while keeping your characters and chats.
+- Added optional release update notifications and 1-click local zip auto-update (backup, extract, overwrite in place, and relaunch).
 
-- Clicking or tapping outside an edit window no longer closes it immediately — a confirmation appears first, and choosing "Keep editing" preserves everything you typed.
-- Fixed an issue where dragging from inside an edit window and releasing outside would close it.
-- Applying analysis results to a character is now a single step: pick the targets from a checklist and confirm once.
-- Fixed an issue where generated analysis results could start with a redundant "Analysis result" label. Previously saved results are also cleaned up automatically on first launch after the update.
-- Replies on the timeline now appear instantly after you send them. The character's reply follows after a "writing..." indicator. If sending fails, your text is kept so you can retry.
-- Fixed layout issues caused by long account display names.
-- Fixed an issue where the newest replies could be missing on posts with a very large number of replies.
-- Improved reliability when saving settings and character profiles.
+## v1.1 — 2026.07.20
 
-## v1.0　2026.07.11
+Bugfix update covering accidental modal-close confirmation, checklist batch apply for Analysis, immediate reply echo, and long thread display.
 
-**Initial release.**
+## v1.0 — 2026.07.11
+
+Initial release.

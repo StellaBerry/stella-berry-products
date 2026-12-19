@@ -1,33 +1,29 @@
 ---
 title: Troubleshooting
-description: Common fixes for startup issues, Ollama problems, slow generation, and mobile connection failures.
+description: Quick fixes for startup issues, slow generation, model downloads, and mobile connection.
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
 <CardGrid>
-  <Card title="Won't start" icon="warning">
-    - Extract the zip before running.
-    - Run `Role Garden WebUI Launcher.exe`, or the start bat.
-    - Check that security software is not blocking Python, bat, or exe files.
+  <Card title="App won't start" icon="warning">
+    - Make sure you extracted the zip before running `RoleGardenWebUI.exe`.
+    - Check whether antivirus software blocked `RoleGardenWebUI.exe`.
   </Card>
-  <Card title="Ollama issues" icon="warning">
-    - The first-run setup (launcher) also prepares Ollama. If it fails, install it manually from the official site.
-    - An existing Ollama is reused (never auto-updated).
-    - Downloading models takes time and storage. Only missing models are fetched.
+  <Card title="Model download stops" icon="warning">
+    - Verify your internet connection is stable.
+    - Check free disk space on the model drive (~3–8 GB for light models, ~16–22 GB for high-tier models).
   </Card>
-  <Card title="Slow generation" icon="warning">
-    - You may have selected a model that is too heavy.
-    - Verify things work with a light model first.
-    - Speed depends on your PC, the model, and Ollama's state.
+  <Card title="Replies feel slow" icon="warning">
+    - Switch to a lighter model in **Settings → Models & Generation** (for example Gemma 4 12B or Qwen3.5 9B / 4B).
+    - Closing other GPU-heavy apps can improve speed noticeably.
   </Card>
-  <Card title="Can't connect from phone" icon="warning">
-    - Check that the PC and phone are on the same Wi-Fi.
-    - Check that Windows Firewall allows Python or port 7880.
-    - Also check router client isolation, VPNs, and virtual networks.
+  <Card title="Phone can't connect" icon="warning">
+    - Confirm both PC and phone are on the same Wi-Fi.
+    - Allow access if Windows Firewall prompts you, and check VPN or router client-isolation settings.
   </Card>
 </CardGrid>
 
-## Backup
+## Backups
 
-Data is normally stored under `Documents\RoleGardenWebUI\`. Back it up as needed before updating, reinstalling, uninstalling, resetting data, or editing files by hand.
+Your data lives in `Documents\RoleGardenWebUI\` by default. Create a one-click backup anytime in **Settings → Connection, Startup & Data**.

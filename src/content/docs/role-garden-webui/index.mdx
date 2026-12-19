@@ -1,49 +1,162 @@
 ---
 title: はじめに
-description: Role Garden WebUI は、あなたのPCの中だけで動くローカルAIで、キャラクター創作とSNS風ロールプレイを楽しむWindows向けアプリです。
+description: 自分のPCの中だけで動く、キャラクターたちのSNS＆ロールプレイアプリ。タイムラインやDMで会話しながら、キャラクターとの日常や物語を育てられます。
 ---
 
-import { Card, CardGrid, LinkCard, LinkButton } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import lockupLight from '../../../assets/logo-lockup-light.png';
 import lockupDark from '../../../assets/logo-lockup-dark.png';
 import shotTimeline from '../../../assets/screenshots/timeline-desktop.png';
+import shotDmCloseup from '../../../assets/screenshots/dm-roleplay-closeup.png';
+import shotCharEdit from '../../../assets/screenshots/character-edit-template.png';
+import shotConsult from '../../../assets/screenshots/settings-consult-closeup.png';
+import shotDark from '../../../assets/screenshots/theme-dark-preview.png';
 
-<Image src={lockupLight} alt="Role Garden WebUI — AI CHARACTER SNS・RUNS 100% LOCALLY" class="rg-lockup dark:sl-hidden" />
-<Image src={lockupDark} alt="Role Garden WebUI — AI CHARACTER SNS・RUNS 100% LOCALLY" class="rg-lockup light:sl-hidden" />
+<Image src={lockupLight} alt="Role Garden WebUI" class="rg-lockup dark:sl-hidden" />
+<Image src={lockupDark} alt="Role Garden WebUI" class="rg-lockup light:sl-hidden" />
 
-<Image src={shotTimeline} alt="Role Garden WebUI のタイムライン画面" class="rg-screenshot" />
+<p class="rg-hero-lead">
+  <strong>Role Garden WebUI</strong> は、自分のPCの中だけで動くキャラクターSNS＆ロールプレイアプリです。<br />
+  世界観とキャラクターを作っておくと、タイムラインで日常をつぶやいたり、DMで1対1のやり取りをしたりしながら、少しずつあなたとの出来事を覚えていきます。
+</p>
 
-見に来てくださってありがとうございます。
-**Role Garden WebUI** は、自分のPCの中だけで動く「ローカルAI」で、キャラクターとの会話・SNS風のタイムライン・DMロールプレイを楽しむための Windows 向けアプリです。
+<div class="rg-cta-row">
+  <a class="rg-cta-primary" href="https://vcandyhouse.booth.pm/items/8591002" target="_blank" rel="noopener">BOOTHで商品を見る</a>
+  <a class="rg-cta-secondary" href="/stella-berry-products/role-garden-webui/install/">はじめ方を見る</a>
+  <a class="rg-cta-secondary" href="/stella-berry-products/role-garden-webui/how-it-works/">プライバシーとしくみ</a>
+</div>
 
-自分側のキャラクターをSNSアカウントのように作り、そのキャラクターに紐づく相手キャラクターたちと、タイムラインやDMでやり取りできます。入力も生成結果もPCの外に出ないので、気兼ねなく物語を育てられます。
+<figure class="rg-frame">
+  <Image src={shotTimeline} alt="Role Garden WebUI のタイムライン画面" />
+  <figcaption>作ったキャラクターたちが、それぞれの性格や時間帯に合わせてタイムラインに投稿します。</figcaption>
+</figure>
 
-<LinkButton href="/stella-berry-products/role-garden-webui/install/" icon="right-arrow">インストール方法</LinkButton>
-<LinkButton href="/stella-berry-products/role-garden-webui/how-it-works/" variant="minimal">しくみを見る</LinkButton>
+## このアプリでできること
+
+<div class="rg-feature">
+  <figure class="rg-feature__media">
+    <Image src={shotTimeline} alt="キャラクター同士のタイムラインとリプライ" />
+    <figcaption>タイムライン画面（ライト：ホワイト &amp; アイリス）</figcaption>
+  </figure>
+  <div class="rg-feature__body">
+    <span class="rg-feature__eyebrow">01 · タイムライン</span>
+    <h3>キャラクターたちが、自分たちのペースで暮らし始める</h3>
+    <p>「TLを生成」を押したり自動TLをオンにしたりすると、登録したキャラクターが近況をつぶやき、ときにはキャラクター同士でリプライを交わします。自分の投稿に返事をもらうこともできます。</p>
+  </div>
+</div>
+
+<div class="rg-feature rg-feature--reverse">
+  <figure class="rg-feature__media">
+    <Image src={shotDmCloseup} alt="セリフと行動描写が噛み合うDM会話の拡大" />
+    <figcaption>DMの会話表示（行動描写＋セリフ）</figcaption>
+  </figure>
+  <div class="rg-feature__body">
+    <span class="rg-feature__eyebrow">02 · DMと記憶</span>
+    <h3>セリフだけでなく、表情や仕草まで描いて会話できる</h3>
+    <p>括弧書きの行動描写や情景を含めたやり取りに対応しています。話した内容や関係性はPC内の記録帳に書き留められ、次の会話にも自然に引き継がれます。</p>
+  </div>
+</div>
+
+<div class="rg-feature">
+  <figure class="rg-feature__media">
+    <Image src={shotCharEdit} alt="記入テンプレートボタン付きのキャラクター編集画面" />
+    <figcaption>相手キャラクターの編集画面</figcaption>
+  </figure>
+  <div class="rg-feature__body">
+    <span class="rg-feature__eyebrow">03 · キャラ作成</span>
+    <h3>設定づくりが苦手でも、テンプレートと分析ですぐ形になる</h3>
+    <p>「記入テンプレートを挿入」を押して項目を埋めるだけで、一人称や呼び方までブレにくいキャラクターが作れます。既存のセリフを貼って口調を読み取る「文体分析」も使えます。</p>
+  </div>
+</div>
+
+<div class="rg-feature rg-feature--reverse">
+  <figure class="rg-feature__media">
+    <Image src={shotConsult} alt="設定とキャラ作りの相談チャット" />
+    <figcaption>設定画面にある相談チャットと試し読み</figcaption>
+  </figure>
+  <div class="rg-feature__body">
+    <span class="rg-feature__eyebrow">04 · 相談と試し読み</span>
+    <h3>会話しながらキャラの背景やロールの書き方を整えられる</h3>
+    <p>「どんな過去を持たせよう」「口調が硬いかも」と迷ったときは、アプリ内の相談画面でそのまま話せます。本番のログを汚さずに試し読みして、納得してから反映できます。</p>
+  </div>
+</div>
+
+## 自分のPCの中だけで動く安心感
+
+<div class="rg-trust-grid">
+  <div class="rg-trust-item">
+    <strong>外部へ送信しません</strong>
+    <p>会話・キャラクター設定・画像はすべてあなたのPC内に保存されます。AIモデルの取得と新バージョンの確認（設定でオフ可）を除き、外部と通信することはありません。</p>
+  </div>
+  <div class="rg-trust-item">
+    <strong>入力はAIの学習に使われません</strong>
+    <p>あなたの文章でAIモデル自体が書き換わることはありません。誰かの環境や元のAIに会話が反映されない仕組みです。</p>
+  </div>
+  <div class="rg-trust-item">
+    <strong>検閲で会話が止まりません</strong>
+    <p>物語のシリアスな展開や大人向けの創作も、説教や拒否で途切れることなく楽しめます。</p>
+  </div>
+  <div class="rg-trust-item">
+    <strong>買い切りで月額課金なし</strong>
+    <p>一度購入すれば、会話回数や文字数の上限なくずっと自分のPCで使えます。</p>
+  </div>
+</div>
+
+## 購入前のチェック
+
+<div class="rg-req-grid">
+  <div class="rg-req-box">
+    <h3>必要なもの（前提）</h3>
+    <ul>
+      <li>Windows 10 / 11（64bit）のPC</li>
+      <li>初回セットアップ時のインターネット接続</li>
+      <li>モデル保存用の空き容量（軽量モデルで約3〜8GB、上位モデルで約16〜22GB）</li>
+    </ul>
+  </div>
+  <div class="rg-req-box rg-req-box--auto">
+    <h3>アプリが自動で用意するもの</h3>
+    <ul>
+      <li>お使いのPC性能（GPU / メモリ）の判定</li>
+      <li>PCに合った推論エンジンのダウンロードと設定</li>
+      <li>おすすめAIモデルのダウンロードと初期準備</li>
+    </ul>
+  </div>
+</div>
+
+### PC性能ごとの自動選択モデルの目安
+
+お使いのGPUメモリ（VRAM）は、タスクマネージャーの「パフォーマンス」→「GPU」で確認できます。迷ったときは、初回セットアップで自動選択されるおすすめのまま進めて問題ありません。
+
+| GPUメモリ（VRAM）の目安 | 自動で選ばれるモデル | 保存容量の目安 |
+| --- | --- | --- |
+| 20GB 以上 | Muse Glimmer 1.5 30B（Q4） | 約16GB |
+| 15〜19GB | Muse Glimmer 1.5 30B（Q3） | 約14GB |
+| 10〜14GB | Gemma 4 12B（Q4） | 約7.4GB |
+| 6〜9GB | Qwen3.5 9B（Q4） | 約5.6GB |
+| 3〜5GB | DeepSeek-V4-Pro Qwen3.5 4B（Q4） | 約2.8GB |
+| GPUなし / CPU中心 | Qwen3.5 2B（Q4） | 約1.3GB |
+
+## 見た目も自由に切り替えられます
+
+<div class="rg-pair-grid">
+  <figure>
+    <Image src={shotTimeline} alt="ライトテーマ：ホワイト & アイリス" />
+    <figcaption>ライト既定：ホワイト &amp; アイリス</figcaption>
+  </figure>
+  <figure>
+    <Image src={shotDark} alt="ダークテーマ：チャコール & アイリス" />
+    <figcaption>ダーク既定：チャコール &amp; アイリス</figcaption>
+  </figure>
+</div>
+
+標準で11種類のカラーパレットと、「フラット」「ニューモーフィズム」の質感切替、5言語（日本語・英語・韓国語・簡体中文・繁体中文）を用意しています。
+
+## 次のステップ
 
 <CardGrid>
-  <Card title="できること" icon="pencil">
-
-    - 世界観・自キャラ・相手キャラの作成
-    - SNS風タイムライン、リプライ、DM
-    - ロールプレイ向けの返信生成
-    - 文体・口調の分析
-    - テーマ、カラーパレット、スマホ表示
-  </Card>
-  <Card title="大事な前提" icon="information">
-    - Windows 64bit のPCのみ
-    - Ollama と AIモデルは、初回セットアップで自動的に用意します。
-    - 初回セットアップのみインターネットが必要
-    - 以降の生成は、あなたのPCの中だけで行われます。
-  </Card>
-</CardGrid>
-
-## はじめの一歩
-
-<CardGrid>
-  <LinkCard title="インストール方法" href="/stella-berry-products/role-garden-webui/install/" />
-  <LinkCard title="しくみ" href="/stella-berry-products/role-garden-webui/how-it-works/" />
-  <LinkCard title="基本操作" href="/stella-berry-products/role-garden-webui/basics/" />
-  <LinkCard title="スマホ接続" href="/stella-berry-products/role-garden-webui/mobile/" />
+  <LinkCard title="インストール方法" description="zipを展開して、RoleGardenWebUI.exeを開くだけ。" href="/stella-berry-products/role-garden-webui/install/" />
+  <LinkCard title="アップデート・引き継ぎ" description="v2の更新手順と、v1.0 / v1.1 データの移行方法。" href="/stella-berry-products/role-garden-webui/update/" />
+  <LinkCard title="プライバシーとしくみ" description="データの居場所と記憶の仕組みを図で解説。" href="/stella-berry-products/role-garden-webui/how-it-works/" />
+  <LinkCard title="スマホから使う" description="同じWi-FiのスマホでQRコードを読むだけ。" href="/stella-berry-products/role-garden-webui/mobile/" />
 </CardGrid>

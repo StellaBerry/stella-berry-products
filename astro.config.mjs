@@ -28,7 +28,7 @@ export default defineConfig({
       customCss: ['./src/styles/brand.css'],
       // 全ページ右下の「購入はこちら」ボタン(PageFrame 差し替えで注入)。
       components: { PageFrame: './src/components/PageFrame.astro' },
-      // 既定テーマを「ライト（陽だまりの庭）」に固定（ダークは右上トグルで選択可）。
+      // 既定テーマを「ライト（ホワイト & アイリス）」に固定（ダークは右上トグルで選択可）。
       // 保存済みの選択が無い初回だけ light を種まきする。
       head: [
         // Google アナリティクス 4（測定 ID: G-38GDBW5CYK / ストリーム "Product Docs"）。

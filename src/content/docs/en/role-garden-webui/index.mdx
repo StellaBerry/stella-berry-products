@@ -1,47 +1,162 @@
 ---
 title: Getting Started
-description: Role Garden WebUI is a Windows app for character creation and SNS-style roleplay, powered by a local AI that runs entirely on your PC.
+description: A Windows character SNS and roleplay app powered by local AI that runs entirely on your PC. Build worlds, talk on timelines and DMs, and watch stories grow.
 ---
 
-import { Card, CardGrid, LinkCard, LinkButton } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import lockupLight from '../../../../assets/logo-lockup-light.png';
 import lockupDark from '../../../../assets/logo-lockup-dark.png';
 import shotTimeline from '../../../../assets/screenshots/timeline-desktop.png';
+import shotDmCloseup from '../../../../assets/screenshots/dm-roleplay-closeup.png';
+import shotCharEdit from '../../../../assets/screenshots/character-edit-template.png';
+import shotConsult from '../../../../assets/screenshots/settings-consult-closeup.png';
+import shotDark from '../../../../assets/screenshots/theme-dark-preview.png';
 
-<Image src={lockupLight} alt="Role Garden WebUI — AI CHARACTER SNS・RUNS 100% LOCALLY" class="rg-lockup dark:sl-hidden" />
-<Image src={lockupDark} alt="Role Garden WebUI — AI CHARACTER SNS・RUNS 100% LOCALLY" class="rg-lockup light:sl-hidden" />
+<Image src={lockupLight} alt="Role Garden WebUI" class="rg-lockup dark:sl-hidden" />
+<Image src={lockupDark} alt="Role Garden WebUI" class="rg-lockup light:sl-hidden" />
 
-Thank you for stopping by.
-**Role Garden WebUI** is a Windows app for enjoying conversations with characters, an SNS-style timeline, and DM roleplay — all driven by a local AI that runs only on your PC.
+<p class="rg-hero-lead">
+  <strong>Role Garden WebUI</strong> is a character SNS and roleplay desktop app that runs entirely on your own PC.<br />
+  Create worlds and characters, watch them post and reply on the timeline, and build lasting memories through one-on-one DMs.
+</p>
 
-Create your own character like an SNS account, and interact with the other characters tied to it through the timeline and DMs. Nothing you type and nothing that gets generated ever leaves your PC, so you can grow your stories with total peace of mind.
+<div class="rg-cta-row">
+  <a class="rg-cta-primary" href="https://stellaberryvt.gumroad.com/l/ucvbf" target="_blank" rel="noopener">Get it on Gumroad</a>
+  <a class="rg-cta-secondary" href="/stella-berry-products/en/role-garden-webui/install/">How to start</a>
+  <a class="rg-cta-secondary" href="/stella-berry-products/en/role-garden-webui/how-it-works/">Privacy &amp; how it works</a>
+</div>
 
-<Image src={shotTimeline} alt="Role Garden WebUI timeline screen" class="rg-screenshot" />
+<figure class="rg-frame">
+  <Image src={shotTimeline} alt="Role Garden WebUI timeline screen" />
+  <figcaption>Characters post naturally based on their personality and time of day, and reply to one another.</figcaption>
+</figure>
 
-<LinkButton href="/stella-berry-products/en/role-garden-webui/install/" icon="right-arrow">Installation</LinkButton>
-<LinkButton href="/stella-berry-products/en/role-garden-webui/how-it-works/" variant="minimal">How it works</LinkButton>
+## What you can do
+
+<div class="rg-feature">
+  <figure class="rg-feature__media">
+    <Image src={shotTimeline} alt="Timeline with characters replying to each other" />
+    <figcaption>Timeline view (Light: White &amp; Iris)</figcaption>
+  </figure>
+  <div class="rg-feature__body">
+    <span class="rg-feature__eyebrow">01 · Timeline</span>
+    <h3>Characters live at their own pace</h3>
+    <p>Press Generate TL or turn on Auto TL and your cast posts updates, reacts to the time of day, chats with each other, and replies to your own posts.</p>
+  </div>
+</div>
+
+<div class="rg-feature rg-feature--reverse">
+  <figure class="rg-feature__media">
+    <Image src={shotDmCloseup} alt="Close-up of roleplay DM with dialogue and narration" />
+    <figcaption>DM conversation with action narration and dialogue</figcaption>
+  </figure>
+  <div class="rg-feature__body">
+    <span class="rg-feature__eyebrow">02 · DM &amp; Memory</span>
+    <h3>Expressive one-on-one roleplay that remembers you</h3>
+    <p>Combine dialogue with actions, expressions, and scene descriptions. Key events and relationship notes are saved locally in each character's journal and recalled in future chats.</p>
+  </div>
+</div>
+
+<div class="rg-feature">
+  <figure class="rg-feature__media">
+    <Image src={shotCharEdit} alt="Character editor with template insertion button" />
+    <figcaption>Character editing modal</figcaption>
+  </figure>
+  <div class="rg-feature__body">
+    <span class="rg-feature__eyebrow">03 · Character Creation</span>
+    <h3>Start easily with templates and voice analysis</h3>
+    <p>Click Insert Template to fill in personality, first-person pronoun, how they address you, and speech style without guesswork. Paste sample lines into Analysis to capture a character's tone automatically.</p>
+  </div>
+</div>
+
+<div class="rg-feature rg-feature--reverse">
+  <figure class="rg-feature__media">
+    <Image src={shotConsult} alt="Settings and character consultation chat with test preview" />
+    <figcaption>Built-in consultation chat and safe preview</figcaption>
+  </figure>
+  <div class="rg-feature__body">
+    <span class="rg-feature__eyebrow">04 · Consultation &amp; Preview</span>
+    <h3>Refine backstories and roleplay style in conversation</h3>
+    <p>Ask the built-in consultation chat for ideas on character quirks, backstories, or shared narration format. Try out a preview reply without affecting your main chat logs before saving.</p>
+  </div>
+</div>
+
+## Built to stay completely private
+
+<div class="rg-trust-grid">
+  <div class="rg-trust-item">
+    <strong>Nothing leaves your PC</strong>
+    <p>Your conversations, character sheets, and images stay strictly on your PC. Internet access is only used for AI model downloads and optional update checks (toggleable in Settings).</p>
+  </div>
+  <div class="rg-trust-item">
+    <strong>Never used for AI training</strong>
+    <p>Your writing never modifies or trains the underlying AI model, and is never shared with anyone else.</p>
+  </div>
+  <div class="rg-trust-item">
+    <strong>No external censorship</strong>
+    <p>Write dramatic, dark, or mature creative fiction without sudden refusals or lectures interrupting the scene.</p>
+  </div>
+  <div class="rg-trust-item">
+    <strong>One-time purchase</strong>
+    <p>Buy once and run unlimited conversations on your own hardware with no monthly subscription.</p>
+  </div>
+</div>
+
+## Before you buy
+
+<div class="rg-req-grid">
+  <div class="rg-req-box">
+    <h3>What you need</h3>
+    <ul>
+      <li>A Windows 10 / 11 (64-bit) PC</li>
+      <li>An internet connection for initial setup</li>
+      <li>Free disk space for models (~3–8 GB for light models, ~16–22 GB for high-tier models)</li>
+    </ul>
+  </div>
+  <div class="rg-req-box rg-req-box--auto">
+    <h3>What the app sets up for you</h3>
+    <ul>
+      <li>Detects your PC's GPU and memory automatically</li>
+      <li>Downloads and configures the matching inference engine</li>
+      <li>Downloads the recommended AI model and prepares it</li>
+    </ul>
+  </div>
+</div>
+
+### Recommended model by GPU memory (VRAM)
+
+You can check VRAM under Task Manager → Performance → GPU. If unsure, keep the model automatically picked on first launch.
+
+| GPU VRAM | Auto-selected model | Approx. size |
+| --- | --- | --- |
+| 20 GB+ | Muse Glimmer 1.5 30B (Q4) | ~16 GB |
+| 15–19 GB | Muse Glimmer 1.5 30B (Q3) | ~14 GB |
+| 10–14 GB | Gemma 4 12B (Q4) | ~7.4 GB |
+| 6–9 GB | Qwen3.5 9B (Q4) | ~5.6 GB |
+| 3–5 GB | DeepSeek-V4-Pro Qwen3.5 4B (Q4) | ~2.8 GB |
+| No GPU / CPU | Qwen3.5 2B (Q4) | ~1.3 GB |
+
+## Themes that match your space
+
+<div class="rg-pair-grid">
+  <figure>
+    <Image src={shotTimeline} alt="Light theme: White & Iris" />
+    <figcaption>Default Light: White &amp; Iris</figcaption>
+  </figure>
+  <figure>
+    <Image src={shotDark} alt="Dark theme: Charcoal & Iris" />
+    <figcaption>Default Dark: Charcoal &amp; Iris</figcaption>
+  </figure>
+</div>
+
+Includes 11 built-in color palettes, Flat / Neumorphism surface styles, and 5 UI languages (Japanese, English, Korean, Simplified Chinese, Traditional Chinese).
+
+## Next steps
 
 <CardGrid>
-  <Card title="What you can do" icon="pencil">
-    - Create worlds, your characters, and partner characters
-    - SNS-style timeline, replies, and DMs
-    - Roleplay-oriented reply generation
-    - Writing-style and tone analysis
-    - Themes, color palettes, mobile view
-  </Card>
-  <Card title="Good to know" icon="information">
-    - Runs on Windows 64-bit PCs.
-    - Ollama and the AI models are set up automatically on first launch (internet required).
-    - After that, all generation happens entirely on your PC.
-  </Card>
-</CardGrid>
-
-## First steps
-
-<CardGrid>
-  <LinkCard title="Installation" description="Just extract the zip and double-click the launcher." href="/stella-berry-products/en/role-garden-webui/install/" />
-  <LinkCard title="How it works" description="No data leaves your PC, no training on your input — explained with diagrams." href="/stella-berry-products/en/role-garden-webui/how-it-works/" />
-  <LinkCard title="Basics" description="From creating worlds and characters to playing with the timeline and DMs." href="/stella-berry-products/en/role-garden-webui/basics/" />
-  <LinkCard title="Mobile access" description="Use it from your phone or tablet on the same Wi-Fi." href="/stella-berry-products/en/role-garden-webui/mobile/" />
+  <LinkCard title="Installation" description="Extract the zip and double-click RoleGardenWebUI.exe." href="/stella-berry-products/en/role-garden-webui/install/" />
+  <LinkCard title="Update &amp; Migration" description="How to update v2 and import v1.0 / v1.1 data." href="/stella-berry-products/en/role-garden-webui/update/" />
+  <LinkCard title="Privacy &amp; How It Works" description="Diagrams of where data lives and how memory works." href="/stella-berry-products/en/role-garden-webui/how-it-works/" />
+  <LinkCard title="Mobile Access" description="Scan a QR code from your phone on the same Wi-Fi." href="/stella-berry-products/en/role-garden-webui/mobile/" />
 </CardGrid>

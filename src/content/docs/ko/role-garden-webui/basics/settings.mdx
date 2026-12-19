@@ -1,17 +1,42 @@
 ---
 title: 설정
-description: 테마·UI 스타일·컬러 팔레트·언어·LAN 공개 등을 전환합니다.
+description: 테마, 언어, 모델, 롤플레이 서식, 상담 채팅, LAN 연결 설정.
 ---
 
 import { Image } from 'astro:assets';
 import shot from '../../../../../assets/screenshots/settings-desktop.png';
+import shotDark from '../../../../../assets/screenshots/theme-dark-preview.png';
+import shotModel from '../../../../../assets/screenshots/settings-model-closeup.png';
+import shotConsult from '../../../../../assets/screenshots/settings-consult-closeup.png';
+import shotQr from '../../../../../assets/screenshots/settings-lan-qr.png';
 
-외관과 동작을 조정하는 화면입니다.
+<figure class="rg-frame">
+  <Image src={shot} alt="설정 화면" />
+  <figcaption>11가지 기본 색상 팔레트와 플랫 / 뉴모피즘 스타일을 전환할 수 있습니다.</figcaption>
+</figure>
 
-<Image src={shot} alt="설정 화면" class="rg-screenshot" />
+<div class="rg-pair-grid">
+  <figure>
+    <Image src={shot} alt="화이트 & 아이리스" />
+    <figcaption>기본 라이트: 화이트 &amp; 아이리스</figcaption>
+  </figure>
+  <figure>
+    <Image src={shotDark} alt="차콜 & 아이리스" />
+    <figcaption>기본 다크: 차콜 &amp; 아이리스</figcaption>
+  </figure>
+</div>
 
-- **테마**: 라이트(양지의 정원)/다크(초저녁의 정원) 등을 전환합니다.
-- **UI 스타일**: 플랫/뉴모피즘 표시를 전환합니다.
-- **컬러 팔레트**: 취향의 배색을 고를 수 있습니다.
-- **언어**: 일본어·영어·한국어·중국어 간체·중국어 번체의 5개 언어.
-- **LAN 공개**: 스마트폰·태블릿에서의 접속을 허용합니다([스마트폰 연결](/stella-berry-products/ko/role-garden-webui/mobile/)).
+<figure class="rg-frame">
+  <Image src={shotModel} alt="모델 선택" />
+  <figcaption>PC에 맞는 모델이 자동 추천되며 언제든 바꿀 수 있습니다.</figcaption>
+</figure>
+
+<figure class="rg-frame">
+  <Image src={shotConsult} alt="설정 및 캐릭터 상담" />
+  <figcaption>상담 채팅으로 성격과 서술 방식을 다듬고 안전하게 미리 볼 수 있습니다.</figcaption>
+</figure>
+
+<figure class="rg-frame">
+  <Image src={shotQr} alt="모바일 QR 코드" />
+  <figcaption>같은 Wi-Fi에서 스마트폰으로 여는 QR 코드와 PIN.</figcaption>
+</figure>

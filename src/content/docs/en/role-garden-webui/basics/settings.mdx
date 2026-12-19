@@ -1,17 +1,58 @@
 ---
 title: Settings
-description: Switch themes, UI style, color palettes, language, LAN sharing, and more.
+description: Configure themes, languages, models, shared roleplay format, consultation chat, and mobile LAN access.
 ---
 
 import { Image } from 'astro:assets';
 import shot from '../../../../../assets/screenshots/settings-desktop.png';
+import shotDark from '../../../../../assets/screenshots/theme-dark-preview.png';
+import shotModel from '../../../../../assets/screenshots/settings-model-closeup.png';
+import shotConsult from '../../../../../assets/screenshots/settings-consult-closeup.png';
+import shotQr from '../../../../../assets/screenshots/settings-lan-qr.png';
 
-The screen for adjusting appearance and behavior.
+Settings are organized into three clear tabs.
 
-<Image src={shot} alt="Settings screen" class="rg-screenshot" />
+## Appearance & Language
 
-- **Theme**: switch between light (Sunny Garden) and dark (Evening Garden) and more.
-- **UI style**: switch between flat and neumorphism.
-- **Color palette**: pick your favorite colors.
-- **Language**: 5 languages — Japanese, English, Korean, Simplified Chinese, Traditional Chinese.
-- **LAN sharing**: allow access from phones and tablets ([Mobile access](/stella-berry-products/en/role-garden-webui/mobile/)).
+<figure class="rg-frame">
+  <Image src={shot} alt="Appearance and language settings" />
+  <figcaption>Switch between 11 unified color palettes and Flat / Neumorphism surface styles.</figcaption>
+</figure>
+
+<div class="rg-pair-grid">
+  <figure>
+    <Image src={shot} alt="White & Iris light theme" />
+    <figcaption>Default Light: White &amp; Iris</figcaption>
+  </figure>
+  <figure>
+    <Image src={shotDark} alt="Charcoal & Iris dark theme" />
+    <figcaption>Default Dark: Charcoal &amp; Iris</figcaption>
+  </figure>
+</div>
+
+- **Languages**: Japanese, English, Korean, Simplified Chinese, and Traditional Chinese.
+- **Palettes**: 11 built-in palettes named consistently (`White & Iris`, `Charcoal & Iris`, `White & Blue`, etc.), plus custom palette editing and JSON import/export.
+- **Surface Style**: Switch between Flat and Neumorphism anytime.
+
+## Models, Generation & Consultation
+
+<figure class="rg-frame">
+  <Image src={shotModel} alt="Model selection panel" />
+  <figcaption>Your PC's recommended model is automatically selected; lighter or alternate models can be added here.</figcaption>
+</figure>
+
+<figure class="rg-frame">
+  <Image src={shotConsult} alt="Settings and character consultation chat" />
+  <figcaption>Discuss character traits or shared narration rules in chat and run a safe preview reply.</figcaption>
+</figure>
+
+## Connection, Startup & Data
+
+<figure class="rg-frame">
+  <Image src={shotQr} alt="Mobile LAN QR code and PIN" />
+  <figcaption>Scan the QR code and enter the PIN to open the app on your phone over home Wi-Fi.</figcaption>
+</figure>
+
+- **LAN Access**: Toggle phone access and PIN protection ([Mobile Access](/stella-berry-products/en/role-garden-webui/mobile/)).
+- **Legacy Import**: Select an old v1.0 / v1.1 folder to import your characters and chat history.
+- **One-click Backup**: Save a full snapshot of your local data anytime.
