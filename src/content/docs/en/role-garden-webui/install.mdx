@@ -1,63 +1,64 @@
 ---
 title: Installation
-description: Extract the zip and double-click "Role Garden WebUI Launcher.exe" — the launcher handles the rest of the setup automatically.
+description: Extract the zip and double-click RoleGardenWebUI.exe. The app detects your PC and sets up the matching engine and AI model automatically.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import shotModel from '../../../../assets/screenshots/settings-model-closeup.png';
 
-For Windows 64-bit. No tricky configuration needed — **just extract the zip and double-click the launcher**.
+Built for Windows 10 / 11 (64-bit). No command-line setup is required.
 
-## Setup steps
+:::tip[Upgrading from v1.0 / v1.1?]
+v2.0 no longer requires Ollama. See [How to Update & Migrate](/stella-berry-products/en/role-garden-webui/update/) to remove unused Ollama files and carry your characters and chats into v2.0.
+:::
+
+## First-time setup
 
 <Steps>
 
-1. Extract the distribution zip anywhere you like.
-2. Double-click **`Role Garden WebUI Launcher.exe`**.
-3. The launcher prepares the right models for your PC and starts the app.
+1. Extract the downloaded zip archive to any folder.
+2. Double-click **`RoleGardenWebUI.exe`**.
+3. On the welcome screen, confirm your save folder and recommended model, then click **Start**.
+4. The app downloads the matching engine and AI model in the background. When finished, you are ready to play.
 
 </Steps>
 
-On first run, simply follow the on-screen guide: it checks your PC specs, lets you choose where to store data, and downloads the models with a progress bar. Basically, all you do is "double-click" and "confirm the models".
+<figure class="rg-frame">
+  <Image src={shotModel} alt="Model selection and download panel" />
+  <figcaption>You can switch to another model or download lighter/larger options anytime from Settings.</figcaption>
+</figure>
 
-## What you need
+## What you need vs. what the app prepares
 
-- A Windows 64-bit PC
-- An internet connection for the initial setup
+<div class="rg-req-grid">
+  <div class="rg-req-box">
+    <h3>What you need</h3>
+    <ul>
+      <li>Windows 10 / 11 (64-bit) PC</li>
+      <li>Internet connection during initial setup</li>
+      <li>Free disk space (~3–8 GB for light models, ~16–22 GB for high-tier models)</li>
+    </ul>
+  </div>
+  <div class="rg-req-box rg-req-box--auto">
+    <h3>What the app sets up for you</h3>
+    <ul>
+      <li>Automatic GPU and memory detection</li>
+      <li>Inference engine download and configuration</li>
+      <li>Recommended AI model download and readiness</li>
+    </ul>
+  </div>
+</div>
 
-## What the setup prepares automatically
+## Starting and closing
 
-- Ollama (if not already on your PC)
-- AI models suited to your PC
+- **Start**: Double-click `RoleGardenWebUI.exe` (or use your desktop shortcut).
+- **Close**: Simply click the `×` button in the top-right corner. The background AI engine stops automatically.
 
-## Choosing models
+## Where your data is stored
 
-The launcher **automatically recommends** models that fit your GPU. If unsure, just go with the recommendation. If you try to pick a set that is too heavy, a warning appears.
-
-| Profile | Models | Guideline |
-| --- | --- | --- |
-| `low`  | gemma4:e2b, gemma4:e4b | Smaller GPUs / CPU-centric PCs |
-| `mid`  | + qwen3:14b | 11 GB+ VRAM |
-| `high` | + gemma4:26b | 20 GB+ VRAM |
-
-:::caution
-Models that are too heavy can take a very long time to generate or appear frozen. If unsure, start with the recommendation.
-:::
-
-## Storage locations
-
-You can choose where data and models are stored on the first-run screen.
-
-The defaults are fine as they are.
-
-## Start / Stop
-
-- **Start**: `Role Garden WebUI Launcher.exe`
-- **Stop**: the stop button in the launcher
+Characters, conversations, images, settings, and models are stored in `Documents\RoleGardenWebUI\` by default (changeable during first launch). Because data lives outside the app folder, updating never overwrites your stories.
 
 ## Uninstalling
 
-Double-click `Role Garden WebUI Uninstaller.exe`, check what you want to remove, and run it.
-
-- You can choose: shortcuts / Ollama / AI models / user data (each is optional).
-- Ollama and the AI models may be used by other tools, so removing them is entirely up to you.
-- The app itself is removed by simply deleting this folder (the uninstaller reminds you at the end).
+Double-click **`Role Garden WebUI Uninstaller.exe`** and check the items you want to remove (app files, shortcuts, downloaded models/engine, or chat data).

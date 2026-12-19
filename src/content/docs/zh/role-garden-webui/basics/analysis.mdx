@@ -1,15 +1,17 @@
 ---
 title: 分析
-description: 从样本文本分析文风·语气，调整角色的说话方式。
+description: 通过示例台词提取角色语气与口癖，勾选后一次应用。
 ---
 
 import { Image } from 'astro:assets';
 import shot from '../../../../../assets/screenshots/analysis-desktop.png';
+import shotApply from '../../../../../assets/screenshots/analysis-apply-closeup.png';
 
-从样本文本分析**文风和语气**的画面。
+<figure class="rg-frame">
+  <Image src={shot} alt="文风分析界面" />
+</figure>
 
-<Image src={shot} alt="分析画面" class="rg-screenshot" />
-
-- 从样本文章中分析说话方式的特征。
-- 分析结果可用于调整角色的说话方式和角色扮演中的写法。
-- 想让角色的个性稳定时很有帮助。
+<figure class="rg-frame">
+  <Image src={shotApply} alt="应用分析结果" />
+  <figcaption>通过勾选框选择需要保留的分析结果，一键写入角色设定。</figcaption>
+</figure>

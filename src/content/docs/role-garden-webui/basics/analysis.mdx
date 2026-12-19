@@ -1,15 +1,24 @@
 ---
 title: 分析
-description: サンプル文から文体・口調を分析し、キャラクターの話し方を整えます。
+description: サンプルのセリフから口調や話し方の癖を読み取り、キャラクター設定へまとめて反映します。
 ---
 
 import { Image } from 'astro:assets';
 import shot from '../../../../assets/screenshots/analysis-desktop.png';
+import shotApply from '../../../../assets/screenshots/analysis-apply-closeup.png';
 
-サンプル文から **文体や口調** を分析できる画面です。
+既存のセリフや会話文から、**話し方の癖や口調** を分析する画面です。
 
-<Image src={shot} alt="分析画面" class="rg-screenshot" />
+<figure class="rg-frame">
+  <Image src={shot} alt="文体・口調分析画面" />
+  <figcaption>サンプルのセリフを登録して分析すると、語尾や言い回しの特徴が文章で整理されます。</figcaption>
+</figure>
 
-- サンプルとなる文章から、話し方の特徴を分析します。
-- 分析結果を、キャラクターの話し方やロール内の書き方を整えるために使えます。
-- キャラらしさを安定させたいときに役立ちます。
+<figure class="rg-frame">
+  <Image src={shotApply} alt="分析結果をキャラクターへ反映する画面" />
+  <figcaption>分析結果のうち反映したい項目をチェックで選んで、1回の操作でキャラ設定へ取り込めます。</figcaption>
+</figure>
+
+- セリフを数件貼るだけで、口調・テンポ・言い回しの特徴を自動でまとめます。
+- 反映したい項目をチェックリストで選び、対象キャラクターへまとめて適用できます。
+- 「言葉遣いをもう少しそのキャラらしくしたい」ときに役立ちます。

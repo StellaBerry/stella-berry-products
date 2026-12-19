@@ -1,63 +1,52 @@
 ---
 title: 安装方法
-description: 解压zip并双击「Role Garden WebUI Launcher.exe」即可，其余设置由启动器自动完成。
+description: 解压后双击 RoleGardenWebUI.exe，应用会自动判断配置并准备引擎与 AI 模型。
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import shotModel from '../../../../assets/screenshots/settings-model-closeup.png';
 
-适用于 Windows 64bit。无需复杂设置，**解压zip、双击启动器即可**开始。
+适用于 Windows 10 / 11（64位）。
 
-## 安装步骤
+:::tip[正在使用 v1.0 / v1.1？]
+自 v2.0 起不再需要 Ollama。请参阅 [更新与数据迁移](/stella-berry-products/zh/role-garden-webui/update/) 安全清理旧版 Ollama 并保留角色与聊天记录。
+:::
 
 <Steps>
 
-1. 将发行版zip解压到任意位置。
-2. 双击 **`Role Garden WebUI Launcher.exe`**。
-3. 之后启动器会为你的电脑准备合适的模型并直接启动。
+1. 将下载的 zip 压缩包解压到任意文件夹。
+2. 双击运行 **`RoleGardenWebUI.exe`**。
+3. 在首次引导界面确认保存位置与推荐模型，点击 **「开始」**。
+4. 后台会自动下载匹配的推理引擎和模型，完成后即可开始使用。
 
 </Steps>
 
-首次运行时，只需按照画面指引进行：确认电脑规格、选择保存位置、下载模型(带进度条)。你的操作基本上只有「双击」和「确认模型」。
+<figure class="rg-frame">
+  <Image src={shotModel} alt="模型自动选择与下载" />
+  <figcaption>后续也可以在设置中随时切换更轻量或更高精度的模型。</figcaption>
+</figure>
 
-## 需要的东西
+<div class="rg-req-grid">
+  <div class="rg-req-box">
+    <h3>需要准备（前提）</h3>
+    <ul>
+      <li>Windows 10 / 11（64位）电脑</li>
+      <li>首次设置时的网络连接</li>
+      <li>模型存储空间（轻量约 3–8GB，高配约 16–22GB）</li>
+    </ul>
+  </div>
+  <div class="rg-req-box rg-req-box--auto">
+    <h3>应用自动准备的内容</h3>
+    <ul>
+      <li>自动检测 GPU 与内存</li>
+      <li>自动下载并配置推理引擎</li>
+      <li>自动下载并准备推荐模型</li>
+    </ul>
+  </div>
+</div>
 
-- Windows 64bit 电脑
-- 首次设置时的网络连接
-
-## 设置时自动准备的东西
-
-- Ollama(如果电脑上没有)
-- 适合你电脑的AI模型
-
-## 模型的选择
-
-启动器会**自动推荐**适合你GPU的模型。拿不准的话，按推荐进行即可。如果试图选择过重的模型，会弹出警告。
-
-| 推荐 | 模型 | 参考 |
-| --- | --- | --- |
-| `low`  | gemma4:e2b, gemma4:e4b | 较小的GPU / 以CPU为主 |
-| `mid`  | + qwen3:14b | VRAM 11GB以上 |
-| `high` | + gemma4:26b | VRAM 20GB以上 |
-
-:::caution
-过重的模型可能导致生成非常耗时，或看起来像卡住了。拿不准的话，请先从推荐开始。
-:::
-
-## 保存位置
-
-数据和模型的保存位置可以在首次运行的画面中选择。
-
-保持默认也没有问题。
-
-## 启动·停止
-
-- **启动**: `Role Garden WebUI Launcher.exe`
-- **停止**: 启动器的停止按钮
-
-## 卸载
-
-双击 `Role Garden WebUI Uninstaller.exe`，勾选想要删除的项目并执行。
-
-- 可选项目: 快捷方式 / Ollama / AI模型 / 用户数据(均为可选)。
-- Ollama 和AI模型可能被其他工具使用，是否删除由你自由选择。
-- 应用本体只需删除此文件夹即可(执行结束时也会显示提示)。
+- **启动**：双击 `RoleGardenWebUI.exe`
+- **退出**：关闭窗口右上角 `×` 即可自动停止后台 AI 引擎
+- **数据位置**：默认保存在 `文档\RoleGardenWebUI\`
+- **卸载**：运行 `Role Garden WebUI Uninstaller.exe` 并勾选需要删除的项目

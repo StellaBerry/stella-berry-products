@@ -1,33 +1,24 @@
 ---
 title: 문제 해결
-description: 실행되지 않음·Ollama 문제·생성이 느림·스마트폰에서 접속 불가 등의 일반적인 대처법.
+description: 실행 오류, 느린 응답, 모델 다운로드, 스마트폰 연결 문제 해결 안내.
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
 <CardGrid>
   <Card title="실행되지 않음" icon="warning">
-    - zip을 푼 뒤에 실행하세요.
-    - `Role Garden WebUI Launcher.exe` 또는 시작 bat을 실행하세요.
-    - 보안 소프트가 Python·bat·exe를 막고 있지 않은지 확인하세요.
+    - zip 압축을 푼 뒤 `RoleGardenWebUI.exe`를 실행했는지 확인하세요.
+    - 백신 프로그램이 파일을 차단하지 않았는지 확인하세요.
   </Card>
-  <Card title="Ollama 관련" icon="warning">
-    - 첫 설정(런처)이 Ollama도 준비합니다. 잘되지 않으면 공식 사이트에서 수동으로 설치하세요.
-    - 기존 Ollama가 있으면 재사용합니다(자동 업데이트하지 않음).
-    - 모델 다운로드에는 시간과 저장 공간이 필요합니다. 부족한 모델만 받아옵니다.
+  <Card title="모델 다운로드가 멈춤" icon="warning">
+    - 인터넷 연결 상태와 저장 드라이브의 여유 공간을 확인하세요(경량 3~8GB, 상위 16~22GB).
   </Card>
-  <Card title="생성이 느림" icon="warning">
-    - 너무 무거운 모델을 선택했을 수 있습니다.
-    - 먼저 가벼운 모델로 동작을 확인하세요.
-    - 속도는 PC 성능·모델·Ollama의 상태에 따라 달라집니다.
+  <Card title="응답이 느림" icon="warning">
+    - **설정 → 모델과 생성**에서 더 가벼운 모델(Gemma 4 12B, Qwen3.5 9B / 4B)로 변경해 보세요.
   </Card>
   <Card title="스마트폰에서 열리지 않음" icon="warning">
-    - PC와 스마트폰이 같은 Wi-Fi인지 확인하세요.
-    - Windows 방화벽에서 Python 또는 포트 7880이 허용되어 있는지 확인하세요.
-    - 라우터의 기기 격리, VPN, 가상 네트워크의 영향도 확인하세요.
+    - PC와 스마트폰이 같은 Wi-Fi인지, Windows 방화벽에서 허용되었는지 확인하세요.
   </Card>
 </CardGrid>
 
-## 백업
-
-데이터는 보통 `Documents\RoleGardenWebUI\`에 저장됩니다. 업데이트·재설치·제거·데이터 초기화·직접 편집 전에는 필요에 따라 백업하세요.
+데이터는 기본 `문서\RoleGardenWebUI\`에 저장되며, 설정 화면에서 원클릭 백업을 만들 수 있습니다.

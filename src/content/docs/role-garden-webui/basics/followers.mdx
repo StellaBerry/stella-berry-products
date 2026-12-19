@@ -1,19 +1,28 @@
 ---
 title: フォロワー
-description: TL・リプライ・DM に参加する相手キャラクターを作成・管理します。
+description: タイムラインやDMに参加する相手キャラクターを作成・編集する画面です。
 ---
 
 import { Image } from 'astro:assets';
 import shot from '../../../../assets/screenshots/followers-desktop.png';
+import shotEdit from '../../../../assets/screenshots/character-edit-template.png';
 
-TL 投稿・リプライ・DM 返信に参加する **相手キャラクター** を管理する画面です。
+タイムラインやDMに登場する **相手キャラクター** を管理する画面です。
 
-<Image src={shot} alt="フォロワー画面" class="rg-screenshot" />
+<figure class="rg-frame">
+  <Image src={shot} alt="フォロワー一覧画面" />
+  <figcaption>同じ世界観に属するキャラクターたちが一覧で並びます。</figcaption>
+</figure>
 
-- 相手キャラの **プロフィール、口調、好きなもの、関係性メモ** などを設定できます。
-- 相手キャラを追加・編集して、やり取りの幅を広げられます。
-- ここから **DM 相手を選んで会話** を始められます。
+<figure class="rg-frame">
+  <Image src={shotEdit} alt="記入テンプレート付きのキャラクター編集モーダル" />
+  <figcaption>「記入テンプレートを挿入」ボタンや、一人称・自キャラへの呼び方欄で迷わず設定できます。</figcaption>
+</figure>
+
+- **一人称**・**自キャラへの呼び方**・口調・関係性・好きな食べ物を分けて設定できます。
+- キャラ設定欄の **「記入テンプレートを挿入」** を押すと、書き方の例がそのまま入るので、初めてでも項目を埋めるだけで作り込めます。
+- アイコン画像・立ち絵を設定でき、プロフィール詳細からすぐにDMを始められます。
 
 :::tip
-口調や関係性メモを整えると、そのキャラらしい返信になりやすくなります。文体は [分析](/stella-berry-products/role-garden-webui/basics/analysis/) でも整えられます。
+設定づくりで迷ったら、「設定」にある **設定とキャラ作りの相談** を使うと、会話しながら性格や口調のアイデアを固められます。
 :::

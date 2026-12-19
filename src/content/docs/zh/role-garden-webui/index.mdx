@@ -1,47 +1,158 @@
 ---
 title: 开始使用
-description: Role Garden WebUI 是一款仅在你的电脑内运行的本地AI应用，用于角色创作与SNS风格的角色扮演(Windows版)。
+description: 仅在你的电脑本地运行的角色 SNS 与角色扮演桌面应用。创建世界观与角色，在时间线和私信中自然互动并积累记忆。
 ---
 
-import { Card, CardGrid, LinkCard, LinkButton } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import lockupLight from '../../../../assets/logo-lockup-light.png';
 import lockupDark from '../../../../assets/logo-lockup-dark.png';
 import shotTimeline from '../../../../assets/screenshots/timeline-desktop.png';
+import shotDmCloseup from '../../../../assets/screenshots/dm-roleplay-closeup.png';
+import shotCharEdit from '../../../../assets/screenshots/character-edit-template.png';
+import shotConsult from '../../../../assets/screenshots/settings-consult-closeup.png';
+import shotDark from '../../../../assets/screenshots/theme-dark-preview.png';
 
-<Image src={lockupLight} alt="Role Garden WebUI — AI CHARACTER SNS・RUNS 100% LOCALLY" class="rg-lockup dark:sl-hidden" />
-<Image src={lockupDark} alt="Role Garden WebUI — AI CHARACTER SNS・RUNS 100% LOCALLY" class="rg-lockup light:sl-hidden" />
+<Image src={lockupLight} alt="Role Garden WebUI" class="rg-lockup dark:sl-hidden" />
+<Image src={lockupDark} alt="Role Garden WebUI" class="rg-lockup light:sl-hidden" />
 
-感谢你的到来。
-**Role Garden WebUI** 是一款只在自己电脑内运行的「本地AI」应用，可以享受与角色的对话、SNS风格的时间线以及DM角色扮演(Windows版)。
+<p class="rg-hero-lead">
+  <strong>Role Garden WebUI</strong> 是一款完全运行在你电脑本地的角色 SNS 与角色扮演应用。<br />
+  建好世界观和角色后，他们会在时间线上分享日常、互相回复，也会在一对一私信中逐渐记住你们之间的点滴。
+</p>
 
-像创建SNS账号一样创建自己的角色，并与该角色关联的其他角色们在时间线和DM中互动。输入和生成结果都不会离开你的电脑，可以安心地培育自己的故事。
+<div class="rg-cta-row">
+  <a class="rg-cta-primary" href="https://vcandyhouse.booth.pm/items/8591002" target="_blank" rel="noopener">前往 BOOTH 购买</a>
+  <a class="rg-cta-secondary" href="/stella-berry-products/zh/role-garden-webui/install/">安装方法</a>
+  <a class="rg-cta-secondary" href="/stella-berry-products/zh/role-garden-webui/how-it-works/">工作原理</a>
+</div>
 
-<Image src={shotTimeline} alt="Role Garden WebUI 时间线画面" class="rg-screenshot" />
+<figure class="rg-frame">
+  <Image src={shotTimeline} alt="Role Garden WebUI 时间线界面" />
+  <figcaption>角色会根据自己的性格与当前时段在时间线上发言并互相回复。</figcaption>
+</figure>
 
-<LinkButton href="/stella-berry-products/zh/role-garden-webui/install/" icon="right-arrow">安装方法</LinkButton>
-<LinkButton href="/stella-berry-products/zh/role-garden-webui/how-it-works/" variant="minimal">了解工作原理</LinkButton>
+## 主要功能
+
+<div class="rg-feature">
+  <figure class="rg-feature__media">
+    <Image src={shotTimeline} alt="时间线界面" />
+    <figcaption>时间线（浅色：白色与鸢尾紫）</figcaption>
+  </figure>
+  <div class="rg-feature__body">
+    <span class="rg-feature__eyebrow">01 · 时间线</span>
+    <h3>让角色按照自己的节奏生活</h3>
+    <p>点击「生成TL」或开启自动 TL 后，角色们会主动发布日常近况、彼此互动，也会回复你的帖子。</p>
+  </div>
+</div>
+
+<div class="rg-feature rg-feature--reverse">
+  <figure class="rg-feature__media">
+    <Image src={shotDmCloseup} alt="带动作描写的私信对话" />
+    <figcaption>私信对话特写（动作描写 + 台词）</figcaption>
+  </figure>
+  <div class="rg-feature__body">
+    <span class="rg-feature__eyebrow">02 · 私信与记忆</span>
+    <h3>兼顾台词与神态描写的 1 对 1 对话</h3>
+    <p>支持括号动作与场景描写。重要经历与关系备注会保存在本地记录本中，并在之后的对话里自然延续。</p>
+  </div>
+</div>
+
+<div class="rg-feature">
+  <figure class="rg-feature__media">
+    <Image src={shotCharEdit} alt="带模板按钮的角色编辑界面" />
+    <figcaption>角色编辑窗口</figcaption>
+  </figure>
+  <div class="rg-feature__body">
+    <span class="rg-feature__eyebrow">03 · 角色创建</span>
+    <h3>一键模板与文风分析，轻松写出立体角色</h3>
+    <p>点击「插入填写模板」即可补齐第一人称、称呼、口癖与性格。也可以粘贴示例台词，通过分析提取说话方式。</p>
+  </div>
+</div>
+
+<div class="rg-feature rg-feature--reverse">
+  <figure class="rg-feature__media">
+    <Image src={shotConsult} alt="设置与角色咨询对话" />
+    <figcaption>内置咨询对话与试演预览</figcaption>
+  </figure>
+  <div class="rg-feature__body">
+    <span class="rg-feature__eyebrow">04 · 咨询与试演</span>
+    <h3>一边对话，一边打磨角色背景与描写格式</h3>
+    <p>设定拿不准时可在应用内的咨询窗口讨论，并先在不影响正式记录的前提下试读回复效果。</p>
+  </div>
+</div>
+
+## 本地运行，安心使用
+
+<div class="rg-trust-grid">
+  <div class="rg-trust-item">
+    <strong>不向外部发送数据</strong>
+    <p>对话、角色设定和图片均保存在本地。除下载模型与检查更新（可在设置中关闭）外不与外部服务器通信。</p>
+  </div>
+  <div class="rg-trust-item">
+    <strong>不用于 AI 训练</strong>
+    <p>你的输入不会改写模型本身，也不会流入任何他人环境。</p>
+  </div>
+  <div class="rg-trust-item">
+    <strong>无外部审查拦截</strong>
+    <p>剧情张力或成人向创作不会因云端审查而突然中断。</p>
+  </div>
+  <div class="rg-trust-item">
+    <strong>买断制无月费</strong>
+    <p>一次购买即可在自己电脑上无限次使用。</p>
+  </div>
+</div>
+
+## 购买前确认
+
+<div class="rg-req-grid">
+  <div class="rg-req-box">
+    <h3>需要准备（前提）</h3>
+    <ul>
+      <li>Windows 10 / 11（64位）电脑</li>
+      <li>首次设置时的网络连接</li>
+      <li>模型存储空间（轻量约 3–8GB，高配约 16–22GB）</li>
+    </ul>
+  </div>
+  <div class="rg-req-box rg-req-box--auto">
+    <h3>应用自动准备的内容</h3>
+    <ul>
+      <li>自动检测 GPU 与内存配置</li>
+      <li>自动下载并配置推理引擎</li>
+      <li>自动下载并准备推荐 AI 模型</li>
+    </ul>
+  </div>
+</div>
+
+### 显存（VRAM）与自动推荐模型对照
+
+| GPU 显存（VRAM） | 自动推荐模型 | 占用空间 |
+| --- | --- | --- |
+| 20GB 及以上 | Muse Glimmer 1.5 30B (Q4) | 约 16GB |
+| 15–19GB | Muse Glimmer 1.5 30B (Q3) | 约 14GB |
+| 10–14GB | Gemma 4 12B (Q4) | 约 7.4GB |
+| 6–9GB | Qwen3.5 9B (Q4) | 约 5.6GB |
+| 3–5GB | DeepSeek-V4-Pro Qwen3.5 4B (Q4) | 约 2.8GB |
+| 无独立显卡 / CPU | Qwen3.5 2B (Q4) | 约 1.3GB |
+
+## 主题外观
+
+<div class="rg-pair-grid">
+  <figure>
+    <Image src={shotTimeline} alt="白色与鸢尾紫" />
+    <figcaption>默认浅色：白色与鸢尾紫</figcaption>
+  </figure>
+  <figure>
+    <Image src={shotDark} alt="炭灰与鸢尾紫" />
+    <figcaption>默认深色：炭灰与鸢尾紫</figcaption>
+  </figure>
+</div>
+
+## 下一步
 
 <CardGrid>
-  <Card title="可以做的事" icon="pencil">
-    - 创建世界观、自己的角色、对方角色
-    - SNS风格时间线、回复、DM
-    - 面向角色扮演的回复生成
-    - 文风·语气分析
-    - 主题、调色板、手机显示
-  </Card>
-  <Card title="重要前提" icon="information">
-    - 在 Windows 64bit 电脑上运行。
-    - Ollama 和AI模型会在首次设置时自动准备(需要联网)。
-    - 之后的生成全部只在你的电脑内进行。
-  </Card>
-</CardGrid>
-
-## 第一步
-
-<CardGrid>
-  <LinkCard title="安装方法" description="解压zip、双击启动器即可。" href="/stella-berry-products/zh/role-garden-webui/install/" />
-  <LinkCard title="工作原理" description="不对外发送·不用于训练·记忆是日记。用图解说明。" href="/stella-berry-products/zh/role-garden-webui/how-it-works/" />
-  <LinkCard title="基本操作" description="从创建世界观·角色到时间线·DM的玩法。" href="/stella-berry-products/zh/role-garden-webui/basics/" />
-  <LinkCard title="手机连接" description="从同一Wi-Fi的手机·平板使用的方法。" href="/stella-berry-products/zh/role-garden-webui/mobile/" />
+  <LinkCard title="安装方法" description="解压后双击 RoleGardenWebUI.exe 即可开始。" href="/stella-berry-products/zh/role-garden-webui/install/" />
+  <LinkCard title="更新与迁移" description="v2 更新方式与 v1.0 / v1.1 数据导入。" href="/stella-berry-products/zh/role-garden-webui/update/" />
+  <LinkCard title="工作原理" description="数据边界与本地记忆机制说明。" href="/stella-berry-products/zh/role-garden-webui/how-it-works/" />
+  <LinkCard title="手机连接" description="同一 Wi-Fi 下扫码即可打开。" href="/stella-berry-products/zh/role-garden-webui/mobile/" />
 </CardGrid>

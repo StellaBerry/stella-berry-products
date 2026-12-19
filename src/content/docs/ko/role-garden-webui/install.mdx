@@ -1,63 +1,54 @@
 ---
 title: 설치 방법
-description: zip을 풀고 「Role Garden WebUI Launcher.exe」를 더블클릭하기만 하면, 나머지 설정은 런처가 자동으로 해 줍니다.
+description: 압축을 풀고 RoleGardenWebUI.exe를 더블 클릭하면 PC에 맞는 엔진과 AI 모델이 자동으로 준비됩니다.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import shotModel from '../../../../assets/screenshots/settings-model-closeup.png';
 
-Windows 64bit용입니다. 어려운 설정은 필요 없습니다. **zip을 풀고 런처를 더블클릭하기만 하면** 시작할 수 있습니다.
+Windows 10 / 11 (64bit) 전용입니다.
 
-## 설치 순서
+:::tip[v1.0 / v1.1을 사용 중이신가요?]
+v2.0부터는 Ollama가 필요하지 않습니다. 불필요한 Ollama와 이전 모델을 정리하고 캐릭터·대화 기록을 안전하게 옮기는 방법은 [업데이트 및 데이터 이전](/stella-berry-products/ko/role-garden-webui/update/)을 확인하세요.
+:::
 
 <Steps>
 
-1. 배포 zip을 원하는 위치에 풉니다.
-2. **`Role Garden WebUI Launcher.exe`**를 더블클릭합니다.
-3. 그 다음은 런처가 PC에 맞는 모델을 준비하고 그대로 실행합니다.
+1. 배포 zip의 압축을 원하는 폴더에 풉니다.
+2. **`RoleGardenWebUI.exe`** 를 더블 클릭합니다.
+3. 첫 화면에서 저장 경로와 추천 모델을 확인하고 **「시작하기」** 를 누릅니다.
+4. 백그라운드에서 엔진과 AI 모델이 자동으로 다운로드되며, 끝나면 바로 사용할 수 있습니다.
 
 </Steps>
 
-첫 실행 시에는 PC 사양 확인·저장 위치 선택·모델 다운로드(진행 바 표시)까지 화면 안내를 따라가기만 하면 됩니다. 여러분의 조작은 기본적으로 「더블클릭」과 「모델 확인」뿐입니다.
+<figure class="rg-frame">
+  <Image src={shotModel} alt="모델 자동 선택 및 다운로드 화면" />
+  <figcaption>설정 화면에서 언제든 다른 모델로 전환할 수 있습니다.</figcaption>
+</figure>
 
-## 필요한 것
+## 필요한 것과 자동 준비 항목
 
-- Windows 64bit PC
-- 첫 설정 시 인터넷 연결
+<div class="rg-req-grid">
+  <div class="rg-req-box">
+    <h3>필요한 것(전제)</h3>
+    <ul>
+      <li>Windows 10 / 11 (64bit) PC</li>
+      <li>초기 설정 시 인터넷 연결</li>
+      <li>모델 저장 공간(경량 약 3~8GB, 상위 약 16~22GB)</li>
+    </ul>
+  </div>
+  <div class="rg-req-box rg-req-box--auto">
+    <h3>앱이 자동으로 준비하는 것</h3>
+    <ul>
+      <li>GPU 및 메모리 사양 자동 판별</li>
+      <li>추론 엔진 다운로드 및 설정</li>
+      <li>추천 AI 모델 다운로드 및 준비</li>
+    </ul>
+  </div>
+</div>
 
-## 설정에서 자동으로 준비되는 것
-
-- Ollama(PC에 없는 경우)
-- PC에 맞는 AI 모델
-
-## 모델 고르는 법
-
-런처가 GPU에 맞는 모델을 **자동으로 추천**합니다. 잘 모르겠다면 추천 그대로 진행하면 됩니다. 너무 무거운 모델을 고르려 하면 경고가 표시됩니다.
-
-| 추천 | 모델 | 기준 |
-| --- | --- | --- |
-| `low`  | gemma4:e2b, gemma4:e4b | 작은 GPU / CPU 중심 |
-| `mid`  | + qwen3:14b | VRAM 11GB 이상 |
-| `high` | + gemma4:26b | VRAM 20GB 이상 |
-
-:::caution
-너무 무거운 모델은 생성에 매우 오래 걸리거나 멈춘 것처럼 보일 수 있습니다. 잘 모르겠다면 추천부터 시작하세요.
-:::
-
-## 저장 위치
-
-데이터와 모델의 저장 위치는 첫 화면에서 고를 수 있습니다.
-
-기본값 그대로도 문제없습니다.
-
-## 시작·정지
-
-- **시작**: `Role Garden WebUI Launcher.exe`
-- **정지**: 런처의 정지 버튼
-
-## 제거(언인스톨)
-
-`Role Garden WebUI Uninstaller.exe`를 더블클릭하고, 지우고 싶은 항목에 체크하여 실행합니다.
-
-- 선택할 수 있는 것은 바로가기 / Ollama / AI 모델 / 사용자 데이터입니다(모두 선택 사항).
-- Ollama와 AI 모델은 다른 도구에서도 사용될 수 있으므로, 삭제 여부는 자유롭게 선택할 수 있습니다.
-- 앱 본체는 이 폴더를 삭제하기만 하면 지워집니다(실행 마지막에 안내도 표시됩니다).
+- **실행**: `RoleGardenWebUI.exe`
+- **종료**: 창 오른쪽 위 `×` 버튼으로 닫으면 내부 AI 엔진도 자동으로 멈춥니다.
+- **데이터 저장 위치**: 기본값 `문서\RoleGardenWebUI\`
+- **제거**: `Role Garden WebUI Uninstaller.exe`를 실행해 삭제할 항목을 선택합니다.

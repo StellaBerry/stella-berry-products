@@ -1,30 +1,61 @@
 ---
-title: 更新方法
-description: 解壓縮新的zip並啟動即可。建立的資料會自動繼承。
+title: 更新與資料轉移
+description: 從 v1.0 / v1.1 安全移除不再需要的 Ollama，並將角色與對話紀錄轉移至 v2.0。
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-新版本會解壓縮到獨立的資料夾中,因此不存在覆蓋操作。建立的角色、貼文和設定儲存在應用程式之外的位置,**只需啟動新版本即可自動繼承**。
+角色、對話紀錄、圖片與模型皆存放在應用資料夾之外（預設 `文件\RoleGardenWebUI\`）。
+**自 v2.0 起不再依賴 Ollama 或內附 Python**，改用應用程式內建的推論引擎。
 
-## 更新步驟
+## 從 v1.0 / v1.1 轉移（清理不再需要的 Ollama）
+
+舊版 Ollama 與模型可能占用數 GB 至二十餘 GB 空間。若其他本機 AI 工具未使用 Ollama，建議先依下列步驟整理再轉移至 v2.0。
+
+<div class="rg-req-grid">
+  <div class="rg-req-box">
+    <h3>v2.0 不再需要的項目</h3>
+    <ul>
+      <li><strong>Ollama 本體</strong>（其他工具未使用時）</li>
+      <li><strong>舊版 Ollama 模型</strong>（如 `gemma4`）</li>
+      <li><strong>舊應用資料夾</strong>與 `Launcher.exe` 捷徑</li>
+    </ul>
+  </div>
+  <div class="rg-req-box rg-req-box--auto">
+    <h3>可完整沿用的資料</h3>
+    <ul>
+      <li>角色設定、世界觀與個人檔案</li>
+      <li>私訊、時間軸、回覆與文風分析紀錄</li>
+      <li>頭像、立繪、橫幅與自訂配色</li>
+    </ul>
+  </div>
+</div>
 
 <Steps>
 
-1. 結束 Role Garden WebUI(使用啟動器的停止按鈕,或 `stop_role_garden_webui.bat`)。
-
-2. 從購買的商店(BOOTH / Gumroad)下載新的zip,解壓縮到任意位置(解壓縮後會產生類似 `RoleGardenWebUI_v1_1` 的資料夾)。
-
-3. 開啟其中的 `RoleGardenWebUI` 資料夾,執行 "Role Garden WebUI Launcher.exe"。確認可以正常使用,無需重新設定。
-
-4. 如果桌面上有捷徑,請重新建立(舊的捷徑仍指向舊版本的資料夾)。刪除舊的捷徑,然後在新的 "Role Garden WebUI Launcher.exe" 上按右鍵 → 「傳送到」→「桌面(建立捷徑)」。
-
-5. 確認新版本正常運作後,舊版本的資料夾可以整個刪除。
+1. 開啟舊版 v1.0 / v1.1 資料夾內的 **`Role Garden WebUI Uninstaller.exe`**。
+   - **勾選**：**「捷徑」「Ollama 本體」「本機 LLM 模型」**（若其他工具也有使用 Ollama，請只勾選「捷徑」）
+   - **切勿勾選**：**「使用者資料庫」**（取消勾選才能完整保留角色、對話與圖片）
+   - 點擊 **「執行解除安裝」**，完成後關閉視窗。
+2. 解壓縮 `RoleGardenWebUI_v2_0.zip`，雙擊執行 **`RoleGardenWebUI.exe`**。
+   - 預設路徑 `文件\RoleGardenWebUI\` 的資料會自動辨識；若放在其他位置，可在首次引導第 1 步（或 **設定 → 連線・啟動・資料**）選擇舊資料夾，系統會先自動備份再匯入。
+3. 在第 2 步確認推薦模型並點擊 **「開始」**，背景將自動下載 v2.0 引擎與模型。
+4. 確認角色與對話紀錄皆已正常顯示後，再刪除舊版 v1.0 / v1.1 資料夾並重建捷徑。
 
 </Steps>
 
-## 補充說明
+:::caution[請勿勾選「使用者資料庫」]
+勾選「使用者資料庫」會永久刪除角色、對話紀錄與圖片。若 Ollama 為手動安裝且不再使用，可至 **Windows 設定 → 應用程式** 解除安裝，並視需要刪除 `%USERPROFILE%\.ollama`。
+:::
 
-- 已下載的AI模型和Ollama會繼續使用,無需重新下載。
-- 如果透過手機使用(區域網路存取),更新後首次啟動時可能會再次跳出Windows防火牆的允許對話方塊,請選擇「允許存取」。
-- (進階)僅當你自己建立過 `models_custom.txt` 時,才需要將其複製到新資料夾。
+## v2 版本之間更新
+
+自 v2.0 起，新版本釋出時會在頂部顯示提醒（可在 **設定 → 連線・啟動・資料** 中關閉）。
+
+<Steps>
+
+1. 點擊頂部提示（或設定）中的 **「開啟商店頁面」** 下載最新版 zip。
+2. 在應用內點擊 **「選擇 zip 自動更新」** 或直接拖入 zip 檔案。
+3. 確認後點擊 **「更新並重新啟動」**，應用會自動備份、覆蓋更新並重新啟動（保留資料、模型與捷徑）。
+
+</Steps>

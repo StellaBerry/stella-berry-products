@@ -1,9 +1,9 @@
 ---
 title: 利用規約
-description: Role Garden WebUI の利用規約（v1.0）。配布ファイル同梱の TERMS_OF_USE.md と同じ内容です。
+description: Role Garden WebUI の利用規約（v1.1）。配布ファイル同梱の TERMS_OF_USE.md と同じ内容です。
 ---
 
-**制定日:** 2026-06-21 ／ **最終更新日:** 2026-06-30 ／ **規約バージョン:** v1.0
+**制定日:** 2026-06-21 ／ **最終更新日:** 2026-12-20 ／ **規約バージョン:** v1.1
 
 :::note
 このページは、配布ファイルに同梱される `TERMS_OF_USE.md` と同じ内容を Web 掲載向けに整理したものです。
@@ -11,7 +11,8 @@ description: Role Garden WebUI の利用規約（v1.0）。配布ファイル同
 
 ### 変更履歴
 
-2026-06-21 ／ v1.0：初版を制定しました。
+- 2026-12-20 ／ v1.1：v2.0 での内蔵推論エンジン移行に伴い、第6条および第9条の記載を更新しました。
+- 2026-06-21 ／ v1.0：初版を制定しました。
 
 ### 1. 基本方針
 
@@ -48,9 +49,9 @@ Gumroad: https://stellaberryvt.gumroad.com/l/ucvbf
 
 作者は、購入者が本ソフトを使って生成した文章やスクリーンショットについて、作者としての権利を主張しません。ただし生成物の利用は購入者自身の責任で判断してください。
 
-### 6. ローカルLLM、Ollama、モデルについて
+### 6. ローカルLLM、推論エンジン、モデルについて
 
-本ソフトは Ollama および Ollama 上の LLM モデルを利用します。本ソフト本体には Ollama 本体や LLM モデルを同梱していません。Ollama および各モデルには、それぞれ別のライセンス、利用規約、禁止用途、免責事項が適用されます。
+本ソフトはローカル環境で動作する推論エンジン（`llama.cpp` 等。旧 v1.x 系では Ollama）および各LLMモデルを利用します。本ソフト本体にはLLMモデル本体や GPU 別推論エンジン本体を同梱していません。各推論エンジンおよび各モデルには、それぞれ別のライセンス、利用規約、禁止用途、免責事項が適用されます。
 
 ### 7. LAN公開とPIN認証について
 
@@ -62,7 +63,7 @@ LAN公開は、自宅など信頼できるネットワーク内で使うため�
 
 ### 9. 第三者ライセンス
 
-本ソフトには Tabler Icons、Twemoji code、Twemoji graphics など第三者の資産が含まれます。詳細は同梱の `THIRD_PARTY_NOTICES.md` および各ライセンスファイルを確認してください（[第三者ライセンス](/stella-berry-products/role-garden-webui/third-party-licenses/)）。
+本ソフトには `llama.cpp`、`tao` / `wry`、Tabler Icons、Twemoji code、Twemoji graphics など第三者の資産が含まれます。詳細は同梱の `THIRD_PARTY_NOTICES.md` および各ライセンスファイルを確認してください（[第三者ライセンス](/stella-berry-products/role-garden-webui/third-party-licenses/)）。
 
 ### 10. 免責事項
 

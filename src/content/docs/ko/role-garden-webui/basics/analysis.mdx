@@ -1,15 +1,17 @@
 ---
 title: 분석
-description: 샘플 문장에서 문체·말투를 분석하여 캐릭터의 말투를 다듬습니다.
+description: 샘플 대사로 말투를 분석하고 원하는 항목을 한 번에 반영합니다.
 ---
 
 import { Image } from 'astro:assets';
 import shot from '../../../../../assets/screenshots/analysis-desktop.png';
+import shotApply from '../../../../../assets/screenshots/analysis-apply-closeup.png';
 
-샘플 문장에서 **문체와 말투**를 분석할 수 있는 화면입니다.
+<figure class="rg-frame">
+  <Image src={shot} alt="문체 분석 화면" />
+</figure>
 
-<Image src={shot} alt="분석 화면" class="rg-screenshot" />
-
-- 샘플 문장에서 말투의 특징을 분석합니다.
-- 분석 결과를 캐릭터의 말투나 롤플레이 문체를 다듬는 데 사용할 수 있습니다.
-- 캐릭터다움을 안정시키고 싶을 때 도움이 됩니다.
+<figure class="rg-frame">
+  <Image src={shotApply} alt="분석 결과 반영" />
+  <figcaption>체크리스트로 원하는 항목을 골라 한 번에 캐릭터에 적용합니다.</figcaption>
+</figure>

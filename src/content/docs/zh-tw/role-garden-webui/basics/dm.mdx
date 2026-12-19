@@ -1,19 +1,17 @@
 ---
 title: DM
-description: 與對方角色一對一對話、作為角色扮演中心的畫面。
+description: 支援台詞與神態動作描寫的一對一角色扮演對話。
 ---
 
 import { Image } from 'astro:assets';
 import shot from '../../../../../assets/screenshots/dm-desktop.png';
+import shotCloseup from '../../../../../assets/screenshots/dm-roleplay-closeup.png';
 
-與對方角色一對一對話、作為角色扮演中心的畫面。
+<figure class="rg-frame">
+  <Image src={shot} alt="私訊畫面" />
+</figure>
 
-<Image src={shot} alt="DM畫面" class="rg-screenshot" />
-
-- 不僅是台詞，還支援包含**動作·表情·距離·視線·場景描寫**的文字。
-- 傳送後稍等片刻，對方會經過「正在輸入...」後回覆(有不立即回覆的演出)。
-- 對話越多，角色越了解你。
-
-:::note
-關於記憶的機制，請參考[運作原理](/stella-berry-products/zh-tw/role-garden-webui/how-it-works/)。
-:::
+<figure class="rg-frame">
+  <Image src={shotCloseup} alt="私訊描寫特寫" />
+  <figcaption>自然銜接台詞與括號內的動作、神情描寫。</figcaption>
+</figure>

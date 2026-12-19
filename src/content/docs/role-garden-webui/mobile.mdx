@@ -1,40 +1,51 @@
 ---
 title: スマホ接続
-description: 同じWi-Fiのスマホ・タブレットからWebUIを使う方法（LAN公開とPIN認証）。
+description: 同じWi-Fiにつないだスマホやタブレットから、QRコードを読むだけで Role Garden WebUI を開けます。
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
+import shotQr from '../../../assets/screenshots/settings-lan-qr.png';
 import shotTl from '../../../assets/screenshots/timeline-mobile.png';
 import shotDm from '../../../assets/screenshots/dm-mobile.png';
 
-初期状態では、起動しているPCからだけ使えます。同じ Wi-Fi 内のスマホやタブレットから使いたい場合は、設定で **LAN公開** を有効にし、サーバーを再起動してください。
+初期状態では、起動しているPCからだけ使えます。自宅の同じ Wi-Fi につないだスマホやタブレットから遊びたいときは、設定で **LAN公開** をオンにするだけで接続できます。
 
-<div class="rg-shot-row">
-  <Image src={shotTl} alt="スマホ表示のタイムライン" class="rg-screenshot" />
-  <Image src={shotDm} alt="スマホ表示のDM" class="rg-screenshot" />
-</div>
+<figure class="rg-frame">
+  <Image src={shotQr} alt="設定画面のスマホ接続用QRコードとPIN表示" />
+  <figcaption>設定画面に表示されるQRコードを読み取って、PINを入力するだけでスマホから開けます。</figcaption>
+</figure>
 
-## 公開モード
-
-| 設定 | 説明 |
-| --- | --- |
-| PCのみ | 一番安全です。起動しているPCからだけ使えます。 |
-| 公開（PIN認証あり） | 同じLAN内のスマホや別端末から接続できます。ランチャーに表示された PIN の入力が必要です。 |
-| 公開（PIN認証なし） | PIN 入力なしで接続できます。自宅など信頼できるネットワーク内でだけ使ってください。 |
-
-## 接続手順
+## 接続の手順
 
 <Steps>
 
-1. 設定で LAN公開 を選びます。
-2. 設定欄に再起動案内が出たら、サーバーを再起動します。
-3. ランチャーのスマホ用 URL、または QR コードをスマホで開きます。
-4. PIN認証ありの場合は、ランチャーに表示された PIN を入力します。
+1. PC側で「設定」→「接続・起動・データ」を開きます。
+2. 公開モードを **「公開（PIN認証あり）」** に切り替えます。
+3. 同じ画面に表示される **QRコード** をスマホのカメラで読み取ります。
+4. 画面に表示されている **PIN** をスマホで入力すると、そのままタイムラインやDMを使えます。
 
 </Steps>
 
+<div class="rg-shot-row">
+  <figure class="rg-frame">
+    <Image src={shotTl} alt="スマホ表示のタイムライン" />
+    <figcaption>スマホ表示：タイムライン</figcaption>
+  </figure>
+  <figure class="rg-frame">
+    <Image src={shotDm} alt="スマホ表示のDM" />
+    <figcaption>スマホ表示：DM</figcaption>
+  </figure>
+</div>
+
+## 公開モードの選び方
+
+| モード | 特徴 |
+| --- | --- |
+| PCのみ（初期値） | 起動しているPCからだけ使えます。 |
+| 公開（PIN認証あり） | 同じWi-Fiのスマホから、PIN入力で安全に接続できます。 |
+| 公開（PIN認証なし） | PINなしで開けます。自宅の信頼できるWi-Fi内だけで使ってください。 |
+
 :::caution
-LAN公開は家庭内LAN向けの機能です。インターネットへ直接公開しないでください。
-スマホ用 URL は `http://` で動作するため、通信内容は暗号化されません。共有 Wi-Fi や信用できない LAN では使わず、自宅など信頼できるネットワーク内だけで使ってください。
+スマホ接続は家庭内Wi-Fi専用の機能です。カフェ・学校・職場などの共有Wi-Fiでは使わず、インターネットへ直接公開しないでください。
 :::
