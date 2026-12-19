@@ -1,13 +1,13 @@
 ---
 title: 使用条款
-description: Role Garden WebUI 使用条款(v1.1)。与附带的 TERMS_OF_USE.md 内容相同。
+description: Role Garden WebUI 使用条款(v1.2)。与附带的 TERMS_OF_USE.md 内容相同。
 ---
 
 :::caution
 本页为简易翻译版。如与日文版内容不一致，以日文版为准。
 :::
 
-**制定日:** 2026-06-21 ／ **最后更新日:** 2026-12-20 ／ **条款版本:** v1.1
+**制定日:** 2026-06-21 ／ **最后更新日:** 2026-12-20 ／ **条款版本:** v1.2
 
 :::note
 本页面将发行文件中附带的 `TERMS_OF_USE.md` 的相同内容整理为适合网页展示的形式。
@@ -15,6 +15,7 @@ description: Role Garden WebUI 使用条款(v1.1)。与附带的 TERMS_OF_USE.md
 
 ### 变更历史
 
+- 2026-12-20 ／ v1.2: 配合个人 Tailscale（Tailnet / `tailscale serve`）官方支持，明确第3条与第7条说明（禁止 `Tailscale Funnel` 公网公开）。
 - 2026-12-20 ／ v1.1: 因 v2.0 改用内置推理引擎，更新第6条与第9条说明。
 - 2026-06-21 ／ v1.0: 制定初版。
 
@@ -43,7 +44,7 @@ Gumroad: https://stellaberryvt.gumroad.com/l/ucvbf
 
 ### 3. 禁止事项
 
-禁止以下行为：向第三方再分发本软件的zip、文件夹、可执行文件、源代码、附带素材、修改版；转载·镜像分发；未经许可的销售；使未购买者能够持续使用的共享；提取并分发内部素材；逆向工程；删除许可声明；违反法律或服务条款的使用；直接公开到互联网。
+禁止以下行为：向第三方再分发本软件的zip、文件夹、可执行文件、源代码、附带素材、修改版；转载·镜像分发；未经许可的销售；使未购买者能够持续使用的共享；提取并分发内部素材；逆向工程；删除许可声明；违反法律或服务条款的使用；直接公开到互联网（包括端口映射、VPN 外部公开及 **Tailscale Funnel**）。
 
 ### 4. 关于修改
 
@@ -57,9 +58,9 @@ Gumroad: https://stellaberryvt.gumroad.com/l/ucvbf
 
 本软件使用本地推理引擎（`llama.cpp` 等；旧版 v1.x 为 Ollama）及各LLM模型。本体不附带LLM模型本体或按 GPU 区分的推理引擎本体。各推理引擎及模型分别适用各自的许可、使用条款、禁止用途和免责声明。
 
-### 7. 关于LAN公开与PIN认证
+### 7. 关于 LAN / Tailscale 公开与 PIN 认证
 
-LAN公开是在家中等可信网络内使用的功能，不用于直接公开到互联网。通信为HTTP且不加密。经PIN认证的设备将获得管理级访问权限。
+LAN / Tailscale 公开仅用于家中 Wi-Fi 或您本人账号的 **Tailscale（Tailnet 内及 Tailnet 限定的 `tailscale serve`）**。禁止通过 **`Tailscale Funnel`** 等向不特定多数公网公开（第3条）。Tailscale 通信已加密，而直接 LAN 的 HTTP 通信不加密。经 PIN 认证的设备将获得管理级访问权限。
 
 ### 8. 数据保存与备份
 

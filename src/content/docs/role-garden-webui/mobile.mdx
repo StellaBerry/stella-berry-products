@@ -1,6 +1,6 @@
 ---
-title: スマホ接続
-description: 同じWi-Fiにつないだスマホやタブレットから、QRコードを読むだけで Role Garden WebUI を開けます。
+title: スマホ接続（Wi-Fi / Tailscale）
+description: 自宅では同じ Wi-Fi、外出先では無料アプリ「Tailscale」を使って、スマホやタブレットから安全に Role Garden WebUI を開けます。
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -9,23 +9,55 @@ import shotQr from '../../../assets/screenshots/settings-lan-qr.png';
 import shotTl from '../../../assets/screenshots/timeline-mobile.png';
 import shotDm from '../../../assets/screenshots/dm-mobile.png';
 
-初期状態では、起動しているPCからだけ使えます。自宅の同じ Wi-Fi につないだスマホやタブレットから遊びたいときは、設定で **LAN公開** をオンにするだけで接続できます。
+初期状態では、起動しているPCからだけ使えます。設定をオンにすると、**自宅の同じ Wi-Fi** からはもちろん、無料アプリ **Tailscale** を使って **外出先のモバイル回線（4G / 5G）** からも暗号化通信で安全に接続できます。
 
 <figure class="rg-frame">
-  <Image src={shotQr} alt="設定画面のスマホ接続用QRコードとPIN表示" />
-  <figcaption>設定画面に表示されるQRコードを読み取って、PINを入力するだけでスマホから開けます。</figcaption>
+  <Image src={shotQr} alt="設定画面のスマホ接続用QRコードとWi-Fi/Tailscale切り替え表示" />
+  <figcaption>設定画面で「同じ Wi-Fi」と「Tailscale」を切り替え、QRコードとPINを読み取るだけで接続できます。</figcaption>
 </figure>
 
-## 接続の手順
+## 方法1：自宅の同じ Wi-Fi でつなぐ
 
 <Steps>
 
-1. PC側で「設定」→「接続・起動・データ」を開きます。
-2. 公開モードを **「公開（PIN認証あり）」** に切り替えます。
-3. 同じ画面に表示される **QRコード** をスマホのカメラで読み取ります。
-4. 画面に表示されている **PIN** をスマホで入力すると、そのままタイムラインやDMを使えます。
+1. PC側で **「設定」→「接続・起動・データ」** を開きます。
+2. 公開モードを **「同じWi-Fi / Tailscaleに公開・PIN認証あり」** に切り替えます。
+3. 表示される **QRコード** をスマホのカメラで読み取ります。
+4. 画面の **6桁のPIN** をスマホで入力すると、タイムラインやDMをそのまま使えます。
 
 </Steps>
+
+## 方法2：Tailscale で外出先からつなぐ（暗号化通信・おすすめ）
+
+自宅を離れていても、ご自身のアカウントでログインした **Tailscale** 経由なら、ルーターのポート開放なしで暗号化通信のまま接続できます。
+
+**必要なもの（前提）**
+- PCとスマホの両方に無料アプリ **[Tailscale](https://tailscale.com/)** をインストールし、**同じアカウント** でログインしていること
+
+<Steps>
+
+1. PCとスマホの両方で **Tailscale をオン** にします。
+2. PC側の **「設定」→「接続・起動・データ」** で **「同じWi-Fi / Tailscaleに公開・PIN認証あり」** を選びます。
+3. QRコード上部の **「Tailscale（外出先対応）」** ボタンを押し、切り替わったQRコードをスマホで読み取ります（URLのコピーもできます）。
+4. 画面の **6桁のPIN** をスマホで入力して接続します。
+
+</Steps>
+
+:::tip[「アクセス時に自動起動」モードとの併用]
+PCのウィンドウを閉じている間も外出先から使いたい場合は、「設定」→「接続・起動・データ」の **起動モード** を **「アクセス時に自動起動」** にしておくと、普段はGPUメモリを空けたまま、スマホで開いたときだけ自動で起動します。
+:::
+
+<details>
+<summary>上級者向け：Tailscale の HTTPS 接続（ホーム画面追加・PWA対応）</summary>
+
+PC のコマンドプロンプトや PowerShell で次を実行すると、Tailscale 内限定の HTTPS URL（`https://あなたのPC名.tailxxxx.ts.net:8443/`）を自動で検出し、設定画面の QR タブに **「Tailscale HTTPS（外出先）」** が追加されます。
+
+```powershell
+tailscale serve --bg --https=8443 http://127.0.0.1:7880
+```
+
+※ `tailscale serve` はご自身の Tailscale アカウント内限定です。**`tailscale funnel` は絶対に有効にしないでください。**
+</details>
 
 <div class="rg-shot-row">
   <figure class="rg-frame">
@@ -42,10 +74,12 @@ import shotDm from '../../../assets/screenshots/dm-mobile.png';
 
 | モード | 特徴 |
 | --- | --- |
-| PCのみ（初期値） | 起動しているPCからだけ使えます。 |
-| 公開（PIN認証あり） | 同じWi-Fiのスマホから、PIN入力で安全に接続できます。 |
-| 公開（PIN認証なし） | PINなしで開けます。自宅の信頼できるWi-Fi内だけで使ってください。 |
+| このPCのみで利用（初期値） | 起動しているPCからだけ使えます。 |
+| 同じWi-Fi / Tailscaleに公開・PIN認証あり | 同じWi-Fi・ご自身のTailscaleから、PIN入力で安全に接続できます。 |
+| 同じWi-Fi / Tailscaleに公開・PIN認証なし | PINなしで開けます。ご自身の信頼できる環境だけで使ってください。 |
 
 :::caution
-スマホ接続は家庭内Wi-Fi専用の機能です。カフェ・学校・職場などの共有Wi-Fiでは使わず、インターネットへ直接公開しないでください。
+- **`Tailscale Funnel` による不特定多数へのインターネット一般公開は利用規約で禁止** されており、アプリ側でも自動ブロックされます。
+- 自宅外のカフェ・学校・職場などの共有 Wi-Fi では、直接 LAN 公開を使わず **Tailscale（暗号化通信）＋PIN認証あり** を利用してください。
+- Android で Tailscale をオンにすると繋がらないときは、端末の「プライベート DNS」設定が手動指定（`dns.google` 等）になっていないか確認し、オフまたは自動にしてください。
 :::
