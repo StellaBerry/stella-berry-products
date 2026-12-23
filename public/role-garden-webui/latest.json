@@ -1,14 +1,15 @@
 {
-  "release_version": "2.0",
-  "date": "2026-12-20",
+  "release_version": "2.1",
+  "date": "2026-12-24",
   "booth_url": "https://vcandyhouse.booth.pm/items/8591002",
   "gumroad_url": "https://stellaberryvt.gumroad.com/l/ucvbf",
   "docs_url": "https://stellaberry.github.io/stella-berry-products/role-garden-webui/changelog/",
+  "catalog_url": "https://stellaberry.github.io/stella-berry-products/role-garden-webui/catalog/models.json",
   "notes": {
-    "ja": "デスクトップアプリ化・推論エンジン内蔵・デザインと生成品質の全面リニューアル・Tailscale外出先スマホ接続対応。",
-    "en": "Standalone desktop app, built-in inference engine, refreshed design, improved generation quality, and official Tailscale mobile access.",
-    "ko": "단독 실행 데스크톱 앱 전환, 내장 추론 엔진, 디자인 및 생성 품질 전면 개편, Tailscale 외출용 스마트폰 연결 지원.",
-    "zh": "独立桌面应用化、内置推理引擎、界面与生成质量全面焕新、支持 Tailscale 外出手机连接。",
-    "zh-hant": "獨立桌面應用化、內建推論引擎、介面與生成品質全面翻新、支援 Tailscale 外出手機連線。"
+    "ja": "最新無検閲モデル20種（Amuse Glummer 30B・CHiPS無検閲Muse・Gemma 4 E4B/E2B・Nemotron-3 Nano 4B等）へ刷新、モデル一覧の自動オンライン更新、本家公式llama.cpp回帰による軽量化。",
+    "en": "Expanded to 20 uncensored models (Amuse Glummer 30B, CHiPS Muse, Gemma 4 E4B/E2B, Nemotron-3 Nano 4B), automatic online model catalog sync, and lighter builds via official llama.cpp.",
+    "ko": "최신 무검열 모델 20종(Amuse Glummer 30B·CHiPS Muse·Gemma 4 E4B/E2B·Nemotron-3 Nano 4B 등) 확충, 온라인 모델 목록 자동 업데이트, 공식 llama.cpp 회귀로 패키지 경량화.",
+    "zh": "扩充至20款最新无审查模型（Amuse Glummer 30B、CHiPS Muse、Gemma 4 E4B/E2B、Nemotron-3 Nano 4B等），新增在线模型目录自动更新，并回归官方 llama.cpp 精简安装包体积。",
+    "zh-hant": "擴充至20款最新無審查模型（Amuse Glummer 30B、CHiPS Muse、Gemma 4 E4B/E2B、Nemotron-3 Nano 4B等），新增線上模型目錄自動更新，並回歸官方 llama.cpp 精簡安裝檔體積。"
   }
 }
