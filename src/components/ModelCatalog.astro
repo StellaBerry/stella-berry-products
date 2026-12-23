@@ -1,40 +1,116 @@
 ---
 interface Props {
-  lang?: 'ja' | 'en';
+  lang?: 'ja' | 'en' | 'ko' | 'zh' | 'zh-hant';
 }
 const { lang = 'ja' } = Astro.props;
-const isJa = lang === 'ja';
 const catalogUrl = '/stella-berry-products/role-garden-webui/catalog/models.json';
+
+const uiMap = {
+  ja: {
+    vramLabel: 'GPUメモリ (VRAM)',
+    tagLabel: '特徴で絞り込み',
+    all: 'すべて',
+    v4: '〜4GB / CPU',
+    v8: '6〜8GB',
+    v12: '10〜12GB',
+    v16: '15〜16GB',
+    v20: '18GB以上',
+    tRp: 'RP特化',
+    tJa: '日本語得意',
+    tFast: '高速',
+    tCompact: '軽量',
+    loading: 'カタログを読み込み中…',
+  },
+  en: {
+    vramLabel: 'GPU Memory (VRAM)',
+    tagLabel: 'Filter by trait',
+    all: 'All',
+    v4: '≤4GB / CPU',
+    v8: '6–8GB',
+    v12: '10–12GB',
+    v16: '15–16GB',
+    v20: '18GB+',
+    tRp: 'Roleplay',
+    tJa: 'Strong JP',
+    tFast: 'Fast',
+    tCompact: 'Compact',
+    loading: 'Loading model catalog…',
+  },
+  ko: {
+    vramLabel: 'GPU 메모리 (VRAM)',
+    tagLabel: '특징별 필터',
+    all: '전체',
+    v4: '4GB 이하 / CPU',
+    v8: '6~8GB',
+    v12: '10~12GB',
+    v16: '15~16GB',
+    v20: '18GB 이상',
+    tRp: '롤플레이 특화',
+    tJa: '일본어 강점',
+    tFast: '고속',
+    tCompact: '경량',
+    loading: '모델 카탈로그를 불러오는 중…',
+  },
+  zh: {
+    vramLabel: '显存 (VRAM)',
+    tagLabel: '按特点筛选',
+    all: '全部',
+    v4: '4GB以下 / CPU',
+    v8: '6–8GB',
+    v12: '10–12GB',
+    v16: '15–16GB',
+    v20: '18GB以上',
+    tRp: '角色扮演特化',
+    tJa: '擅长日语',
+    tFast: '高速',
+    tCompact: '轻量',
+    loading: '正在加载模型目录…',
+  },
+  'zh-hant': {
+    vramLabel: '顯示記憶體 (VRAM)',
+    tagLabel: '依特色篩選',
+    all: '全部',
+    v4: '4GB以下 / CPU',
+    v8: '6–8GB',
+    v12: '10–12GB',
+    v16: '15–16GB',
+    v20: '18GB以上',
+    tRp: '角色扮演特化',
+    tJa: '擅長日語',
+    tFast: '高速',
+    tCompact: '輕量',
+    loading: '正在載入模型目錄…',
+  },
+};
+const u = uiMap[lang] || uiMap.ja;
 ---
 
 <div class="rg-catalog-root" data-catalog-url={catalogUrl} data-lang={lang}>
   <div class="rg-catalog-controls">
     <div class="rg-catalog-filter-group">
-      <span class="rg-filter-label">{isJa ? 'GPUメモリ (VRAM)' : 'GPU Memory (VRAM)'}</span>
+      <span class="rg-filter-label">{u.vramLabel}</span>
       <div class="rg-chip-row" data-filter-vram>
-        <button type="button" class="rg-chip is-active" data-val="all">{isJa ? 'すべて' : 'All'}</button>
-        <button type="button" class="rg-chip" data-val="4">{isJa ? '〜4GB / CPU' : '≤4GB / CPU'}</button>
-        <button type="button" class="rg-chip" data-val="8">{isJa ? '6〜8GB' : '6–8GB'}</button>
-        <button type="button" class="rg-chip" data-val="12">{isJa ? '10〜12GB' : '10–12GB'}</button>
-        <button type="button" class="rg-chip" data-val="16">{isJa ? '15〜16GB' : '15–16GB'}</button>
-        <button type="button" class="rg-chip" data-val="20">{isJa ? '18GB以上' : '18GB+'}</button>
+        <button type="button" class="rg-chip is-active" data-val="all">{u.all}</button>
+        <button type="button" class="rg-chip" data-val="4">{u.v4}</button>
+        <button type="button" class="rg-chip" data-val="8">{u.v8}</button>
+        <button type="button" class="rg-chip" data-val="12">{u.v12}</button>
+        <button type="button" class="rg-chip" data-val="16">{u.v16}</button>
+        <button type="button" class="rg-chip" data-val="20">{u.v20}</button>
       </div>
     </div>
     <div class="rg-catalog-filter-group">
-      <span class="rg-filter-label">{isJa ? '特徴で絞り込み' : 'Filter by trait'}</span>
+      <span class="rg-filter-label">{u.tagLabel}</span>
       <div class="rg-chip-row" data-filter-tag>
-        <button type="button" class="rg-chip is-active" data-val="all">{isJa ? 'すべて' : 'All'}</button>
-        <button type="button" class="rg-chip" data-val="rp">{isJa ? 'RP特化' : 'Roleplay'}</button>
-        <button type="button" class="rg-chip" data-val="ja">{isJa ? '日本語得意' : 'Strong JP'}</button>
-        <button type="button" class="rg-chip" data-val="fast">{isJa ? '高速' : 'Fast'}</button>
-        <button type="button" class="rg-chip" data-val="compact">{isJa ? '軽量' : 'Compact'}</button>
+        <button type="button" class="rg-chip is-active" data-val="all">{u.all}</button>
+        <button type="button" class="rg-chip" data-val="rp">{u.tRp}</button>
+        <button type="button" class="rg-chip" data-val="ja">{u.tJa}</button>
+        <button type="button" class="rg-chip" data-val="fast">{u.tFast}</button>
+        <button type="button" class="rg-chip" data-val="compact">{u.tCompact}</button>
       </div>
     </div>
   </div>
 
-  <div class="rg-catalog-meta" data-catalog-meta>
-    {isJa ? 'カタログを読み込み中…' : 'Loading model catalog…'}
-  </div>
+  <div class="rg-catalog-meta" data-catalog-meta>{u.loading}</div>
   <div class="rg-catalog-grid" data-catalog-grid></div>
 </div>
 
@@ -44,20 +120,55 @@ const catalogUrl = '/stella-berry-products/role-garden-webui/catalog/models.json
   if (!root) return;
   const url = root.getAttribute('data-catalog-url');
   const lang = root.getAttribute('data-lang') || 'ja';
-  const isJa = lang === 'ja';
   const metaEl = root.querySelector('[data-catalog-meta]');
   const gridEl = root.querySelector('[data-catalog-grid]');
   let allModels = [];
   let vramFilter = 'all';
   let tagFilter = 'all';
 
-  const tierLabels = isJa
-    ? { high: 'ハイエンド (18GB+)', upper_mid: '上位ミドル (15〜16GB)', mid: 'ミドル (10〜12GB)', light: '軽量 (6〜8GB)', ultra_light: '超軽量 (3〜4GB)', minimal: '最小構成 (CPU可)' }
-    : { high: 'High-end (18GB+)', upper_mid: 'Upper-mid (15–16GB)', mid: 'Mid-range (10–12GB)', light: 'Light (6–8GB)', ultra_light: 'Ultra-light (3–4GB)', minimal: 'Minimal (CPU OK)' };
-
-  const tagLabels = isJa
-    ? { recommended: '定番', rp: 'RP特化', ja: '日本語得意', fast: '高速', compact: '軽量' }
-    : { recommended: 'Default', rp: 'Roleplay', ja: 'Strong JP', fast: 'Fast', compact: 'Compact' };
+  const dict = {
+    ja: {
+      tiers: { high: 'ハイエンド (18GB+)', upper_mid: '上位ミドル (15〜16GB)', mid: 'ミドル (10〜12GB)', light: '軽量 (6〜8GB)', ultra_light: '超軽量 (3〜4GB)', minimal: '最小構成 (CPU可)' },
+      tags: { recommended: '定番', rp: 'RP特化', ja: '日本語得意', fast: '高速', compact: '軽量' },
+      minVram: '推奨VRAM', cpuOk: 'CPU可', size: '容量', quant: '量子化', license: 'ライセンス',
+      empty: '条件に合うモデルがありません。フィルタを緩めてみてください。',
+      meta: (n, d) => `掲載モデル: ${n} 件（すべて無検閲版 · 最終更新: ${d}）`,
+      err: 'カタログの読み込みに失敗しました。',
+    },
+    en: {
+      tiers: { high: 'High-end (18GB+)', upper_mid: 'Upper-mid (15–16GB)', mid: 'Mid-range (10–12GB)', light: 'Light (6–8GB)', ultra_light: 'Ultra-light (3–4GB)', minimal: 'Minimal (CPU OK)' },
+      tags: { recommended: 'Default', rp: 'Roleplay', ja: 'Strong JP', fast: 'Fast', compact: 'Compact' },
+      minVram: 'Min VRAM', cpuOk: 'CPU OK', size: 'Size', quant: 'Quant', license: 'License',
+      empty: 'No models match the selected filters.',
+      meta: (n, d) => `Listed models: ${n} (all uncensored · updated ${d})`,
+      err: 'Failed to load model catalog.',
+    },
+    ko: {
+      tiers: { high: '하이엔드 (18GB+)', upper_mid: '상위 미들 (15~16GB)', mid: '미들 (10~12GB)', light: '경량 (6~8GB)', ultra_light: '초경량 (3~4GB)', minimal: '최소 사양 (CPU 가능)' },
+      tags: { recommended: '기본 추천', rp: '롤플레이 특화', ja: '일본어 강점', fast: '고속', compact: '경량' },
+      minVram: '권장 VRAM', cpuOk: 'CPU 가능', size: '용량', quant: '양자화', license: '라이선스',
+      empty: '선택한 조건에 맞는 모델이 없습니다. 필터를 조정해 보세요.',
+      meta: (n, d) => `수록 모델: ${n}개 (모두 무검열판 · 최종 업데이트: ${d})`,
+      err: '모델 카탈로그를 불러오지 못했습니다.',
+    },
+    zh: {
+      tiers: { high: '高端 (18GB+)', upper_mid: '中高配 (15–16GB)', mid: '中端 (10–12GB)', light: '轻量 (6–8GB)', ultra_light: '超轻量 (3–4GB)', minimal: '入门配置 (支持CPU)' },
+      tags: { recommended: '默认推荐', rp: '角色扮演特化', ja: '擅长日语', fast: '高速', compact: '轻量' },
+      minVram: '建议显存', cpuOk: '支持CPU', size: '体积', quant: '量化', license: '协议',
+      empty: '没有符合条件的模型，请放宽筛选条件重试。',
+      meta: (n, d) => `收录模型：${n} 个（全部为无审查版 · 最近更新：${d}）`,
+      err: '加载模型目录失败。',
+    },
+    'zh-hant': {
+      tiers: { high: '高階 (18GB+)', upper_mid: '中高階 (15–16GB)', mid: '中階 (10–12GB)', light: '輕量 (6–8GB)', ultra_light: '超輕量 (3–4GB)', minimal: '入門配置 (支援CPU)' },
+      tags: { recommended: '預設推薦', rp: '角色扮演特化', ja: '擅長日語', fast: '高速', compact: '輕量' },
+      minVram: '建議顯存', cpuOk: '支援CPU', size: '容量', quant: '量化', license: '授權',
+      empty: '沒有符合條件的模型，請放寬篩選條件重試。',
+      meta: (n, d) => `收錄模型：${n} 個（全部為無審查版 · 最後更新：${d}）`,
+      err: '載入模型目錄失敗。',
+    },
+  };
+  const t = dict[lang] || dict.ja;
 
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtGb = (bytes) => `${(Number(bytes || 0) / (1024 ** 3)).toFixed(1)} GB`;
@@ -80,14 +191,14 @@ const catalogUrl = '/stella-berry-products/role-garden-webui/catalog/models.json
       return true;
     });
     if (!list.length) {
-      gridEl.innerHTML = `<p class="rg-catalog-empty">${isJa ? '条件に合うモデルがありません。フィルタを緩めてみてください。' : 'No models match the selected filters.'}</p>`;
+      gridEl.innerHTML = `<p class="rg-catalog-empty">${esc(t.empty)}</p>`;
       return;
     }
     gridEl.innerHTML = list.map((m) => {
       const totalBytes = (m.files || []).reduce((acc, f) => acc + Number(f.size_bytes || 0), 0);
-      const summary = (m.summary && (m.summary[lang] || m.summary.ja || m.summary.en)) || '';
+      const summary = (m.summary && (m.summary[lang] || m.summary.en || m.summary.ja)) || '';
       const badges = (m.tags || [])
-        .map((t) => tagLabels[t])
+        .map((tg) => t.tags[tg])
         .filter(Boolean)
         .map((lb) => `<span class="rg-m-badge">${esc(lb)}</span>`)
         .join('');
@@ -96,15 +207,15 @@ const catalogUrl = '/stella-berry-products/role-garden-webui/catalog/models.json
         <article class="rg-m-card">
           <div class="rg-m-head">
             <h3 class="rg-m-title">${esc(m.name)}</h3>
-            <span class="rg-m-tier">${esc(tierLabels[m.tier] || m.tier)}</span>
+            <span class="rg-m-tier">${esc(t.tiers[m.tier] || m.tier)}</span>
           </div>
           ${badges ? `<div class="rg-m-badges">${badges}</div>` : ''}
           ${summary ? `<p class="rg-m-desc">${esc(summary)}</p>` : ''}
           <dl class="rg-m-specs">
-            <div><dt>${isJa ? '推奨VRAM' : 'Min VRAM'}</dt><dd>${m.min_vram_gb > 0 ? `${m.min_vram_gb} GB+` : (isJa ? 'CPU可' : 'CPU OK')}</dd></div>
-            <div><dt>${isJa ? '容量' : 'Size'}</dt><dd>${fmtGb(totalBytes)}</dd></div>
-            <div><dt>${isJa ? '量子化' : 'Quant'}</dt><dd>${esc(m.quant)}</dd></div>
-            <div><dt>${isJa ? 'ライセンス' : 'License'}</dt><dd>${esc(m.license)}</dd></div>
+            <div><dt>${esc(t.minVram)}</dt><dd>${m.min_vram_gb > 0 ? `${m.min_vram_gb} GB+` : esc(t.cpuOk)}</dd></div>
+            <div><dt>${esc(t.size)}</dt><dd>${fmtGb(totalBytes)}</dd></div>
+            <div><dt>${esc(t.quant)}</dt><dd>${esc(m.quant)}</dd></div>
+            <div><dt>${esc(t.license)}</dt><dd>${esc(m.license)}</dd></div>
           </dl>
           ${repoUrl ? `<div class="rg-m-foot"><a href="${esc(repoUrl)}" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a></div>` : ''}
         </article>
@@ -131,14 +242,11 @@ const catalogUrl = '/stella-berry-products/role-garden-webui/catalog/models.json
     .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then((data) => {
       allModels = data.models || [];
-      const updated = data.updated_at || '';
-      metaEl.textContent = isJa
-        ? `掲載モデル: ${allModels.length} 件（すべて無検閲版 · 最終更新: ${updated}）`
-        : `Listed models: ${allModels.length} (all uncensored · updated ${updated})`;
+      metaEl.textContent = t.meta(allModels.length, data.updated_at || '');
       render();
     })
     .catch(() => {
-      metaEl.textContent = isJa ? 'カタログの読み込みに失敗しました。' : 'Failed to load model catalog.';
+      metaEl.textContent = t.err;
     });
 })();
 </script>
