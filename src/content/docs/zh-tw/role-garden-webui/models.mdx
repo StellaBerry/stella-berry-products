@@ -1,0 +1,12 @@
+---
+title: 支援模型清單
+description: Role Garden WebUI 內建的一鍵下載無審查本機 AI 模型目錄，可依顯示記憶體（VRAM）與特色篩選。
+---
+
+import ModelCatalog from '../../../../components/ModelCatalog.astro';
+
+Role Garden WebUI 會在**啟動時自動同步本頁所使用的官方模型目錄**（可在設定中關閉），無需重裝應用程式即可第一時間體驗新收錄的模型。
+
+目錄中所有模型皆為**無審查 GGUF 版本**，可在應用程式的 **設定 → 模型** 中一鍵下載並切換。您也可以透過直連 URL 或將檔案放入 `models` 資料夾來載入任意自訂 GGUF 模型。
+
+<ModelCatalog lang="zh-hant" />
