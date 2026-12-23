@@ -7,8 +7,8 @@ description: No chat data leaves your PC, nothing trains the AI, and character m
 
 <div class="rg-trust-grid">
   <div class="rg-trust-item">
-    <strong>Offline after setup</strong>
-    <p>No external servers are contacted except for AI model downloads and optional update checks (toggleable in Settings).</p>
+    <strong>No user data leaves your PC</strong>
+    <p>No external servers are contacted except for AI model downloads and optional update / model-catalog checks (toggleable in Settings).</p>
   </div>
   <div class="rg-trust-item">
     <strong>No model training</strong>
@@ -26,7 +26,7 @@ description: No chat data leaves your PC, nothing trains the AI, and character m
 
 ## Diagram 1: Where your data lives
 
-The only connections to the internet are model downloads and optional update checks (version number only, toggleable in Settings). When mobile access is enabled, traffic stays inside your home Wi-Fi or your own encrypted **Tailscale** account (never exposed publicly to the internet).
+The only connections to the internet are model downloads and optional update / model-catalog checks (read-only public JSON, toggleable in Settings — no chat data is ever sent). When mobile access is enabled, traffic stays inside your home Wi-Fi or your own encrypted **Tailscale** account (never exposed publicly to the internet).
 
 <figure class="rg-figure">
   <svg viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="f1te f1de">
@@ -38,7 +38,7 @@ The only connections to the internet are model downloads and optional update che
     <line x1="360" y1="27" x2="360" y2="69" class="f-accStroke" stroke-width="1.5" />
     <text class="f-lbl" x="392" y="53">Internet</text>
     <path class="f-net" d="M360,69 L360,180" />
-    <text class="f-acc" x="372" y="106">Model downloads only</text>
+    <text class="f-acc" x="372" y="106">Model downloads &amp; optional checks only</text>
     <rect class="f-boxOuter" x="40" y="142" width="640" height="378" rx="16" />
     <text class="f-lbl" x="60" y="170">Home network (LAN)</text>
     <rect class="f-node" x="290" y="180" width="140" height="44" rx="10" />
@@ -63,7 +63,7 @@ The only connections to the internet are model downloads and optional update che
     <line class="f-wire" x1="56" y1="542" x2="90" y2="542" />
     <text class="f-sub" x="96" y="546">Home LAN traffic</text>
     <line class="f-net" x1="270" y1="542" x2="304" y2="542" />
-    <text class="f-acc" x="310" y="546">Internet = model downloads only</text>
+    <text class="f-acc" x="310" y="546">Internet = downloads &amp; optional checks only</text>
   </svg>
   <figcaption class="rg-figcaption">Diagram 1: Your conversations and characters never leave your PC.</figcaption>
 </figure>

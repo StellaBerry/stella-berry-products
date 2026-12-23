@@ -1,0 +1,133 @@
+{
+  "default": {
+    "n_ctx": 16384,
+    "n_predict": 1024,
+    "timeline_n_predict": 640,
+    "memory_n_predict": 1280,
+    "analysis_n_predict": 1024,
+    "analysis_retry_n_predict": 1792,
+    "analysis_temperature": 0.15,
+    "analysis_retry_temperature": 0.25,
+    "top_k": 64,
+    "top_p": 0.95,
+    "min_p": 0.05,
+    "repeat_penalty": 1.10,
+    "dm_retries": 2,
+    "timeline_retries": 1,
+    "max_output_chars": 3500,
+    "cache_type_k": "q8_0",
+    "cache_type_v": "q8_0",
+    "enable_thinking": false,
+    "reasoning_effort_rp": "low",
+    "reasoning_effort_aux": "low"
+  },
+  "profiles": [
+    {
+      "match": "muse-glimmer-1.5",
+      "values": {
+        "n_ctx": 16384,
+        "repeat_penalty": 1.10,
+        "min_p": 0.05,
+        "cache_type_k": "q8_0",
+        "cache_type_v": "q8_0",
+        "chat_template_reasoning_key": "reasoning_effort",
+        "reasoning_effort_rp": "low",
+        "reasoning_effort_aux": "low",
+        "dm_retries": 2,
+        "timeline_retries": 1
+      }
+    },
+    {
+      "match": "qwen3.8",
+      "values": {
+        "enable_thinking": false,
+        "chat_template_thinking_key": "enable_thinking",
+        "repeat_penalty": 1.09,
+        "min_p": 0.05
+      }
+    },
+    {
+      "match": "qwen4",
+      "values": {
+        "enable_thinking": false,
+        "chat_template_thinking_key": "enable_thinking",
+        "repeat_penalty": 1.09,
+        "min_p": 0.05,
+        "n_ctx": 16384
+      }
+    },
+    {
+      "match": "qwen3.6",
+      "values": {
+        "enable_thinking": false,
+        "chat_template_thinking_key": "enable_thinking",
+        "repeat_penalty": 1.09,
+        "min_p": 0.05
+      }
+    },
+    {
+      "match": "qwen3.5",
+      "values": {
+        "enable_thinking": false,
+        "chat_template_thinking_key": "enable_thinking",
+        "repeat_penalty": 1.09,
+        "min_p": 0.05
+      }
+    },
+    {
+      "match": "dsv4-qwen3.5",
+      "values": {
+        "enable_thinking": false,
+        "chat_template_thinking_key": "enable_thinking",
+        "repeat_penalty": 1.10,
+        "min_p": 0.05
+      }
+    },
+    {
+      "match": "gemma4",
+      "values": {
+        "repeat_penalty": 1.12,
+        "min_p": 0.05,
+        "n_ctx": 12288,
+        "max_output_chars": 2400
+      }
+    },
+    {
+      "match": "inkling-2",
+      "values": {
+        "repeat_penalty": 1.10,
+        "min_p": 0.05
+      }
+    },
+    {
+      "match": "ornith-1.5",
+      "values": {
+        "repeat_penalty": 1.10,
+        "min_p": 0.05
+      }
+    },
+    {
+      "match": "amuse-glummer",
+      "values": {
+        "n_ctx": 16384,
+        "repeat_penalty": 1.10,
+        "min_p": 0.05,
+        "cache_type_k": "q8_0",
+        "cache_type_v": "q8_0",
+        "chat_template_reasoning_key": "reasoning_effort",
+        "reasoning_effort_rp": "low",
+        "reasoning_effort_aux": "low"
+      }
+    },
+    {
+      "match": "nemotron3",
+      "values": {
+        "n_ctx": 12288,
+        "enable_thinking": false,
+        "chat_template_thinking_key": "enable_thinking",
+        "repeat_penalty": 1.08,
+        "min_p": 0.05
+      }
+    }
+  ]
+}

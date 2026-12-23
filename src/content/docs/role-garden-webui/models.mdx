@@ -1,0 +1,12 @@
+---
+title: 対応モデル一覧
+description: Role Garden WebUI からワンクリックで導入できる最新の無検閲ローカルAIモデル一覧です。お使いのGPUメモリ（VRAM）や用途に合わせて絞り込めます。
+---
+
+import ModelCatalog from '../../../components/ModelCatalog.astro';
+
+Role Garden WebUI では、**起動時にこのページと同じ公式カタログを自動で取得**するため、アプリ本体を更新しなくても新しいモデルをすぐ試せます（自動更新は設定画面からオフにもできます）。
+
+すべての掲載モデルは**無検閲版**で、アプリ内の「設定 → モデル」からワンクリックでダウンロード・切り替えが可能です。ここに載っていない任意の GGUF モデルも、URL 指定または `models` フォルダへの配置で利用できます。
+
+<ModelCatalog lang="ja" />
