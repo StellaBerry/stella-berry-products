@@ -1,0 +1,269 @@
+---
+interface Props {
+  lang?: 'ja' | 'en';
+}
+const { lang = 'ja' } = Astro.props;
+const isJa = lang === 'ja';
+const catalogUrl = '/stella-berry-products/role-garden-webui/catalog/models.json';
+---
+
+<div class="rg-catalog-root" data-catalog-url={catalogUrl} data-lang={lang}>
+  <div class="rg-catalog-controls">
+    <div class="rg-catalog-filter-group">
+      <span class="rg-filter-label">{isJa ? 'GPUメモリ (VRAM)' : 'GPU Memory (VRAM)'}</span>
+      <div class="rg-chip-row" data-filter-vram>
+        <button type="button" class="rg-chip is-active" data-val="all">{isJa ? 'すべて' : 'All'}</button>
+        <button type="button" class="rg-chip" data-val="4">{isJa ? '〜4GB / CPU' : '≤4GB / CPU'}</button>
+        <button type="button" class="rg-chip" data-val="8">{isJa ? '6〜8GB' : '6–8GB'}</button>
+        <button type="button" class="rg-chip" data-val="12">{isJa ? '10〜12GB' : '10–12GB'}</button>
+        <button type="button" class="rg-chip" data-val="16">{isJa ? '15〜16GB' : '15–16GB'}</button>
+        <button type="button" class="rg-chip" data-val="20">{isJa ? '18GB以上' : '18GB+'}</button>
+      </div>
+    </div>
+    <div class="rg-catalog-filter-group">
+      <span class="rg-filter-label">{isJa ? '特徴で絞り込み' : 'Filter by trait'}</span>
+      <div class="rg-chip-row" data-filter-tag>
+        <button type="button" class="rg-chip is-active" data-val="all">{isJa ? 'すべて' : 'All'}</button>
+        <button type="button" class="rg-chip" data-val="rp">{isJa ? 'RP特化' : 'Roleplay'}</button>
+        <button type="button" class="rg-chip" data-val="ja">{isJa ? '日本語得意' : 'Strong JP'}</button>
+        <button type="button" class="rg-chip" data-val="fast">{isJa ? '高速' : 'Fast'}</button>
+        <button type="button" class="rg-chip" data-val="compact">{isJa ? '軽量' : 'Compact'}</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rg-catalog-meta" data-catalog-meta>
+    {isJa ? 'カタログを読み込み中…' : 'Loading model catalog…'}
+  </div>
+  <div class="rg-catalog-grid" data-catalog-grid></div>
+</div>
+
+<script is:inline>
+(() => {
+  const root = document.querySelector('.rg-catalog-root');
+  if (!root) return;
+  const url = root.getAttribute('data-catalog-url');
+  const lang = root.getAttribute('data-lang') || 'ja';
+  const isJa = lang === 'ja';
+  const metaEl = root.querySelector('[data-catalog-meta]');
+  const gridEl = root.querySelector('[data-catalog-grid]');
+  let allModels = [];
+  let vramFilter = 'all';
+  let tagFilter = 'all';
+
+  const tierLabels = isJa
+    ? { high: 'ハイエンド (18GB+)', upper_mid: '上位ミドル (15〜16GB)', mid: 'ミドル (10〜12GB)', light: '軽量 (6〜8GB)', ultra_light: '超軽量 (3〜4GB)', minimal: '最小構成 (CPU可)' }
+    : { high: 'High-end (18GB+)', upper_mid: 'Upper-mid (15–16GB)', mid: 'Mid-range (10–12GB)', light: 'Light (6–8GB)', ultra_light: 'Ultra-light (3–4GB)', minimal: 'Minimal (CPU OK)' };
+
+  const tagLabels = isJa
+    ? { recommended: '定番', rp: 'RP特化', ja: '日本語得意', fast: '高速', compact: '軽量' }
+    : { recommended: 'Default', rp: 'Roleplay', ja: 'Strong JP', fast: 'Fast', compact: 'Compact' };
+
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtGb = (bytes) => `${(Number(bytes || 0) / (1024 ** 3)).toFixed(1)} GB`;
+
+  function matchVram(m) {
+    const v = Number(m.min_vram_gb || 0);
+    if (vramFilter === 'all') return true;
+    if (vramFilter === '4') return v <= 4;
+    if (vramFilter === '8') return v >= 5 && v <= 8;
+    if (vramFilter === '12') return v >= 9 && v <= 12;
+    if (vramFilter === '16') return v >= 13 && v <= 16;
+    if (vramFilter === '20') return v >= 17;
+    return true;
+  }
+
+  function render() {
+    const list = allModels.filter((m) => {
+      if (!matchVram(m)) return false;
+      if (tagFilter !== 'all' && !(m.tags || []).includes(tagFilter)) return false;
+      return true;
+    });
+    if (!list.length) {
+      gridEl.innerHTML = `<p class="rg-catalog-empty">${isJa ? '条件に合うモデルがありません。フィルタを緩めてみてください。' : 'No models match the selected filters.'}</p>`;
+      return;
+    }
+    gridEl.innerHTML = list.map((m) => {
+      const totalBytes = (m.files || []).reduce((acc, f) => acc + Number(f.size_bytes || 0), 0);
+      const summary = (m.summary && (m.summary[lang] || m.summary.ja || m.summary.en)) || '';
+      const badges = (m.tags || [])
+        .map((t) => tagLabels[t])
+        .filter(Boolean)
+        .map((lb) => `<span class="rg-m-badge">${esc(lb)}</span>`)
+        .join('');
+      const repoUrl = m.repo && !m.repo.includes(' ') ? `https://huggingface.co/${m.repo}` : '';
+      return `
+        <article class="rg-m-card">
+          <div class="rg-m-head">
+            <h3 class="rg-m-title">${esc(m.name)}</h3>
+            <span class="rg-m-tier">${esc(tierLabels[m.tier] || m.tier)}</span>
+          </div>
+          ${badges ? `<div class="rg-m-badges">${badges}</div>` : ''}
+          ${summary ? `<p class="rg-m-desc">${esc(summary)}</p>` : ''}
+          <dl class="rg-m-specs">
+            <div><dt>${isJa ? '推奨VRAM' : 'Min VRAM'}</dt><dd>${m.min_vram_gb > 0 ? `${m.min_vram_gb} GB+` : (isJa ? 'CPU可' : 'CPU OK')}</dd></div>
+            <div><dt>${isJa ? '容量' : 'Size'}</dt><dd>${fmtGb(totalBytes)}</dd></div>
+            <div><dt>${isJa ? '量子化' : 'Quant'}</dt><dd>${esc(m.quant)}</dd></div>
+            <div><dt>${isJa ? 'ライセンス' : 'License'}</dt><dd>${esc(m.license)}</dd></div>
+          </dl>
+          ${repoUrl ? `<div class="rg-m-foot"><a href="${esc(repoUrl)}" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a></div>` : ''}
+        </article>
+      `;
+    }).join('');
+  }
+
+  root.querySelectorAll('[data-filter-vram] .rg-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      vramFilter = btn.getAttribute('data-val') || 'all';
+      root.querySelectorAll('[data-filter-vram] .rg-chip').forEach((b) => b.classList.toggle('is-active', b === btn));
+      render();
+    });
+  });
+  root.querySelectorAll('[data-filter-tag] .rg-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tagFilter = btn.getAttribute('data-val') || 'all';
+      root.querySelectorAll('[data-filter-tag] .rg-chip').forEach((b) => b.classList.toggle('is-active', b === btn));
+      render();
+    });
+  });
+
+  fetch(url, { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then((data) => {
+      allModels = data.models || [];
+      const updated = data.updated_at || '';
+      metaEl.textContent = isJa
+        ? `掲載モデル: ${allModels.length} 件（すべて無検閲版 · 最終更新: ${updated}）`
+        : `Listed models: ${allModels.length} (all uncensored · updated ${updated})`;
+      render();
+    })
+    .catch(() => {
+      metaEl.textContent = isJa ? 'カタログの読み込みに失敗しました。' : 'Failed to load model catalog.';
+    });
+})();
+</script>
+
+<style>
+  .rg-catalog-root { margin-top: 1.25rem; }
+  .rg-catalog-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 1.1rem;
+    border-radius: 12px;
+    border: 1px solid var(--sl-color-hairline);
+    background: var(--sl-color-bg-sidebar);
+  }
+  .rg-catalog-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .rg-filter-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sl-color-text);
+    min-width: 120px;
+  }
+  .rg-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .rg-chip {
+    appearance: none;
+    border: 1px solid var(--sl-color-hairline);
+    background: var(--sl-color-bg);
+    color: var(--sl-color-text);
+    border-radius: 999px;
+    padding: 0.28rem 0.75rem;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .rg-chip.is-active {
+    background: var(--sl-color-accent);
+    border-color: var(--sl-color-accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .rg-catalog-meta {
+    margin: 0.9rem 0 0.75rem;
+    font-size: 0.86rem;
+    color: var(--sl-color-gray-2);
+  }
+  .rg-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 0.9rem;
+  }
+  .rg-m-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1rem 1.1rem;
+    border-radius: 12px;
+    border: 1px solid var(--sl-color-hairline);
+    background: var(--sl-color-bg);
+  }
+  .rg-m-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .rg-m-title {
+    margin: 0 !important;
+    font-size: 1rem !important;
+    line-height: 1.35;
+  }
+  .rg-m-tier {
+    font-size: 0.76rem;
+    color: var(--sl-color-gray-2);
+  }
+  .rg-m-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .rg-m-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--sl-color-accent) 14%, transparent);
+    color: var(--sl-color-accent-high);
+  }
+  .rg-m-desc {
+    margin: 0 !important;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--sl-color-gray-1);
+  }
+  .rg-m-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.35rem 0.75rem;
+    margin: 0.2rem 0 0;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--sl-color-hairline);
+    font-size: 0.8rem;
+  }
+  .rg-m-specs dt {
+    color: var(--sl-color-gray-3);
+    font-size: 0.72rem;
+  }
+  .rg-m-specs dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .rg-m-foot {
+    margin-top: auto;
+    padding-top: 0.35rem;
+    font-size: 0.8rem;
+  }
+  .rg-catalog-empty {
+    grid-column: 1 / -1;
+    color: var(--sl-color-gray-2);
+  }
+</style>

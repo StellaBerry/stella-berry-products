@@ -7,8 +7,8 @@ description: 外部と通信せず、入力をAIの学習にも使わない理�
 
 <div class="rg-trust-grid">
   <div class="rg-trust-item">
-    <strong>通信しない</strong>
-    <p>AIモデルの取得と新バージョンの確認（設定でオフ可）を除き、外部サーバーと通信しません。</p>
+    <strong>ユーザーデータは外部送信しない</strong>
+    <p>AIモデルの取得と、設定でオフにできるアップデート・最新モデル一覧の確認を除き、外部サーバーと通信しません。</p>
   </div>
   <div class="rg-trust-item">
     <strong>学習しない</strong>
@@ -26,7 +26,7 @@ description: 外部と通信せず、入力をAIの学習にも使わない理�
 
 ## 図①：データはどこにあるか
 
-インターネットとつながるのは、**AIモデルの取得** と **新バージョンの確認（設定でオフ可・会話データは送信しません）** のときだけです。スマホ接続をオンにした場合でも、通信は家庭内Wi-Fi、またはご自身のアカウントで暗号化された **Tailscale** の中だけで完結します（不特定多数のインターネットには公開されません）。
+インターネットとつながるのは、**AIモデルの取得** と **アップデート・最新モデル一覧の確認（設定でオフ可・会話データは一切送信しません）** のときだけです。スマホ接続をオンにした場合でも、通信は家庭内Wi-Fi、またはご自身のアカウントで暗号化された **Tailscale** の中だけで完結します（不特定多数のインターネットには公開されません）。
 
 <figure class="rg-figure">
   <svg viewBox="0 0 720 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="f1t f1d">
@@ -38,7 +38,7 @@ description: 外部と通信せず、入力をAIの学習にも使わない理�
     <line x1="360" y1="27" x2="360" y2="69" class="f-accStroke" stroke-width="1.5" />
     <text class="f-lbl" x="392" y="53">インターネット</text>
     <path class="f-net" d="M360,69 L360,180" />
-    <text class="f-acc" x="372" y="106">初回・モデル追加時のダウンロードのみ</text>
+    <text class="f-acc" x="372" y="106">モデル取得・更新確認のみ（オフ可）</text>
     <rect class="f-boxOuter" x="40" y="142" width="640" height="378" rx="16" />
     <text class="f-lbl" x="60" y="170">家の中（家庭内LAN）</text>
     <rect class="f-node" x="290" y="180" width="140" height="44" rx="10" />
@@ -63,7 +63,7 @@ description: 外部と通信せず、入力をAIの学習にも使わない理�
     <line class="f-wire" x1="56" y1="542" x2="90" y2="542" />
     <text class="f-sub" x="96" y="546">家庭内LANの通信</text>
     <line class="f-net" x1="270" y1="542" x2="304" y2="542" />
-    <text class="f-acc" x="310" y="546">インターネット経由＝モデル取得のみ</text>
+    <text class="f-acc" x="310" y="546">インターネット経由＝モデル取得・更新確認のみ</text>
   </svg>
   <figcaption class="rg-figcaption">図①：データの居場所。会話やキャラクターデータが外に出る経路はありません。</figcaption>
 </figure>
